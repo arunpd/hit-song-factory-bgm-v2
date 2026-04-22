@@ -1,0 +1,138 @@
+/* HIT MUSIC FACTORY — Design Tokens */
+/* Neo-brutalist meets retro-futurist */
+:root {
+  --ink: #0a0014;
+  --paper: #fff7ed;
+  --cream: #fef3c7;
+  --acid: #d4ff00;
+  --hot: #ff2e88;
+  --tangerine: #ff6b1a;
+  --violet: #7c3aed;
+  --cyan: #00d9ff;
+  --cobalt: #2b3fff;
+  --butter: #ffd84d;
+  --ink-2: #1a0f2e;
+  --ink-3: #2d1b4e;
+  --rice: #f5ecd9;
+  --dust: #e8dcc4;
+  --smudge: rgba(10, 0, 20, 0.08);
+  --f-display: 'Big Shoulders Display', 'Archivo Black', 'Impact', sans-serif;
+  --f-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --f-body: 'Instrument Sans', 'Inter', -apple-system, sans-serif;
+  --f-serif: 'Fraunces', 'Times New Roman', serif;
+  --b-hairline: 1.5px solid var(--ink);
+  --b-thick: 3px solid var(--ink);
+  --b-chonk: 5px solid var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+  --shadow-xl: 16px 16px 0 var(--ink);
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: var(--f-body);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.grain { position: relative; }
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,0.04) 0.5px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(0,0,0,0.03) 0.5px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(0,0,0,0.04) 0.5px, transparent 1px);
+  background-size: 7px 7px, 11px 11px, 13px 13px;
+  z-index: 0;
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; font-family: var(--f-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  border: var(--b-hairline); border-radius: var(--r-pill);
+  background: var(--paper); color: var(--ink); font-weight: 600;
+}
+.tag.acid { background: var(--acid); }
+.tag.hot { background: var(--hot); color: var(--paper); }
+.tag.cyan { background: var(--cyan); }
+.tag.violet { background: var(--violet); color: var(--paper); }
+.tag.butter { background: var(--butter); }
+.tag.ink { background: var(--ink); color: var(--paper); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; font-family: var(--f-display); font-weight: 800; font-size: 15px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  border: var(--b-thick); border-radius: var(--r-md);
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s var(--bounce), box-shadow 0.12s var(--bounce);
+  text-decoration: none;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.btn.primary { background: var(--acid); }
+.btn.hot { background: var(--hot); color: var(--paper); }
+.btn.ink { background: var(--ink); color: var(--paper); }
+.btn.violet { background: var(--violet); color: var(--paper); }
+.btn.ghost { background: transparent; box-shadow: none; border-color: var(--ink); }
+.btn.sm { padding: 6px 12px; font-size: 12px; }
+.btn.lg { padding: 14px 26px; font-size: 18px; }
+.btn.xl { padding: 20px 36px; font-size: 24px; box-shadow: var(--shadow-md); }
+.card {
+  background: var(--paper); border: var(--b-thick);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-md);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; background: var(--paper);
+  border: var(--b-hairline); border-radius: var(--r-pill);
+  font-size: 12px; font-family: var(--f-mono); font-weight: 600;
+  cursor: pointer; transition: all 0.12s;
+}
+.chip:hover { background: var(--cream); }
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.input, .textarea {
+  width: 100%; padding: 12px 14px;
+  border: var(--b-thick); border-radius: var(--r-md);
+  background: var(--paper); font-family: var(--f-body); font-size: 15px;
+  color: var(--ink); box-shadow: var(--shadow-sm); transition: all 0.12s;
+}
+.input:focus, .textarea:focus {
+  outline: none; background: var(--cream);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.textarea { resize: vertical; font-family: var(--f-mono); line-height: 1.6; }
+.display {
+  font-family: var(--f-display); font-weight: 900; line-height: 0.88;
+  letter-spacing: -0.02em; text-transform: uppercase;
+}
+.eyebrow {
+  font-family: var(--f-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; color: var(--ink); opacity: 0.7;
+}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb {
+  background: var(--ink); border: 2px solid var(--cream); border-radius: var(--r-pill);
+}
+.rot-1 { transform: rotate(-1.2deg); }
+.rot-2 { transform: rotate(1.8deg); }
+.rot-3 { transform: rotate(-2.5deg); }
+.rot-4 { transform: rotate(0.8deg); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes pulse-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes bar-wave { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }

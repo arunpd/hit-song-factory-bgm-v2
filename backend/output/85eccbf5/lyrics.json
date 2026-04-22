@@ -1,0 +1,59 @@
+{
+  "title": "Mumbai Ki Barsaat",
+  "language": "hi",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Hawaon mein hai nasha, ghataon ka saaya hai chhaya\\nAankhon mein khwab sa, naya ek sapna hai aaya"
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Bheegi bheegi raatein, bheegi yaadein\\nJab se aaye ho tum, sukh gayi saari udaasi\\nMumbai ki sadkon pe, hai pyaar ki baatein\\nTumne chhua hai mujhe, halki halki si baarish ban ke"
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Barsaat mein tera saath ho\\nDil ki baat teri aankhon mein kho"
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Rimjhim barse piya, dil ka mausam hai pyaar\\nTanha tanha tha jeevan, ab tumse hai chaar\\nYeh Mumbai ki barsaat, hai khushiyon ka paigaam\\nTere saath milke piya, sapne saare sach kar de aam"
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Chaandani raaton mein, hai tera ahsaas\\nAangan mein phir se aaye, khushiyon ki bauchhar\\nPehle ki tarah, milne ka milne ka hai junoon\\nTere saath aankhon mein, hai ek naya junoon"
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Rimjhim barse piya, dil ka mausam hai pyaar\\nTanha tanha tha jeevan, ab tumse hai chaar\\nYeh Mumbai ki barsaat, hai khushiyon ka paigaam\\nTere saath milke piya, sapne saare sach kar de aam"
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Mitti ki khushbu mein, hai tera ehsaas\\nHar kadam pe hai rehta, tera pyaar ka saath\\nSitaron se kahoon main, tu mere jeene ka hai sabab\\nKuch palon mein simatta, hai humara yeh khwab"
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Rimjhim barse piya, dil ka mausam hai pyaar\\nTanha tanha tha jeevan, ab tumse hai chaar\\nYeh Mumbai ki barsaat, hai khushiyon ka paigaam\\nTere saath milke piya, sapne saare sach kar de aam"
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Barsaat ke phoolon mein, hai tera pyaar chhupa\\nJab bhi dekhu main tumhe, dil yeh kehta hai shukriya"
+    }
+  ],
+  "metadata": {
+    "theme": "A romantic Bollywood song about monsoon rain in Mumbai with poetic Hindi lyrics",
+    "mood": "romantic",
+    "bpm": 90,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nHawaon mein hai nasha, ghataon ka saaya hai chhaya\\nAankhon mein khwab sa, naya ek sapna hai aaya\n\n[Verse 1]\nBheegi bheegi raatein, bheegi yaadein\\nJab se aaye ho tum, sukh gayi saari udaasi\\nMumbai ki sadkon pe, hai pyaar ki baatein\\nTumne chhua hai mujhe, halki halki si baarish ban ke\n\n[Pre-Chorus]\nBarsaat mein tera saath ho\\nDil ki baat teri aankhon mein kho\n\n[Chorus]\nRimjhim barse piya, dil ka mausam hai pyaar\\nTanha tanha tha jeevan, ab tumse hai chaar\\nYeh Mumbai ki barsaat, hai khushiyon ka paigaam\\nTere saath milke piya, sapne saare sach kar de aam\n\n[Verse 2]\nChaandani raaton mein, hai tera ahsaas\\nAangan mein phir se aaye, khushiyon ki bauchhar\\nPehle ki tarah, milne ka milne ka hai junoon\\nTere saath aankhon mein, hai ek naya junoon\n\n[Chorus]\nRimjhim barse piya, dil ka mausam hai pyaar\\nTanha tanha tha jeevan, ab tumse hai chaar\\nYeh Mumbai ki barsaat, hai khushiyon ka paigaam\\nTere saath milke piya, sapne saare sach kar de aam\n\n[Bridge]\nMitti ki khushbu mein, hai tera ehsaas\\nHar kadam pe hai rehta, tera pyaar ka saath\\nSitaron se kahoon main, tu mere jeene ka hai sabab\\nKuch palon mein simatta, hai humara yeh khwab\n\n[Final Chorus]\nRimjhim barse piya, dil ka mausam hai pyaar\\nTanha tanha tha jeevan, ab tumse hai chaar\\nYeh Mumbai ki barsaat, hai khushiyon ka paigaam\\nTere saath milke piya, sapne saare sach kar de aam\n\n[Outro]\nBarsaat ke phoolon mein, hai tera pyaar chhupa\\nJab bhi dekhu main tumhe, dil yeh kehta hai shukriya"
+}

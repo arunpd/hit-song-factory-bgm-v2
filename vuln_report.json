@@ -1,0 +1,47 @@
+{
+  "scan_info": {
+    "project_path": "/Users/arunprabhudesai/workspace/hit-song-factory",
+    "scan_type": "DEEP VULN - Comprehensive Security Audit",
+    "scan_stats": {
+      "files_scanned": 9,
+      "lines_analyzed": 1815,
+      "patterns_checked": 9,
+      "dependencies_analyzed": 19
+    }
+  },
+  "summary": {
+    "total_findings": 0,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "risk_score": "MINIMAL"
+  },
+  "findings": [],
+  "recommendations": [
+    {
+      "priority": 6,
+      "action": "Implement Security Headers",
+      "description": "Add Content-Security-Policy, X-Content-Type-Options, etc.",
+      "effort": "Low",
+      "impact": "Medium"
+    },
+    {
+      "priority": 7,
+      "action": "Configure HTTPS Everywhere",
+      "description": "Enable SSL redirect and secure cookie flags",
+      "effort": "Medium",
+      "impact": "High"
+    },
+    {
+      "priority": 8,
+      "action": "Implement Rate Limiting",
+      "description": "Add rate limiting to authentication endpoints",
+      "effort": "Medium",
+      "impact": "Medium"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Nostalgia Ki Leher",
+  "language": "hi-IN",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Dil ki dhadkanon mein baji ek purani dhun, Jaise yaadon ki leher, phir se chamak uthi hai."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Sapnon ki raahein tere saath, har disha mein pyar, Chunariya lehra ke, aasmaan ko chu gaye mere armaan."
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Dil se dil tak jo rahein, wo rahe bekhabar, Ek pal mein milti khushiyaan, ek naya safar."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein, Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Gumsum chandni raaton mein kuch khilte khwab, Tere saath, khilte phoolon si baatein, gunagunahat anjaam."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein, Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein."
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Jhoomein hum, kho jaayein, yeh raatein suhaani, Pehle pyar ki baaton mein, khoyee jawani, Jhoomein hum, kho jaayein, yeh raatein suhaani, Pehle pyar ki baaton mein, khoyee jawani."
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein, Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein."
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Khile phoolon se sapne, tujhse hai judaa, Manzil ke saayein, tere khayalon mein gungunaa."
+    }
+  ],
+  "metadata": {
+    "theme": "A remix that merges old Hindi filmi melodies with modern EDM — take the essence of classic 70s Kishore Kumar and Lata Mangeshkar romantic songs and blend with modern electronic dance music. Think Lata Mangeshkar-style melodies over a festival bass drop, with sitar samples, synth leads, and a euphoric build-up that bridges generations. The vocals should have a nostalgic, ethereal quality.",
+    "mood": "energetic,ethereal",
+    "bpm": 128,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nDil ki dhadkanon mein baji ek purani dhun, Jaise yaadon ki leher, phir se chamak uthi hai.\n\n[Verse 1]\nSapnon ki raahein tere saath, har disha mein pyar, Chunariya lehra ke, aasmaan ko chu gaye mere armaan.\n\n[Pre-Chorus]\nDil se dil tak jo rahein, wo rahe bekhabar, Ek pal mein milti khushiyaan, ek naya safar.\n\n[Chorus]\nNostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein, Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein.\n\n[Verse 2]\nGumsum chandni raaton mein kuch khilte khwab, Tere saath, khilte phoolon si baatein, gunagunahat anjaam.\n\n[Chorus]\nNostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein, Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein.\n\n[Bridge]\nJhoomein hum, kho jaayein, yeh raatein suhaani, Pehle pyar ki baaton mein, khoyee jawani, Jhoomein hum, kho jaayein, yeh raatein suhaani, Pehle pyar ki baaton mein, khoyee jawani.\n\n[Final Chorus]\nNostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein, Nostalgia ki leher, doob jaaye pyaar mein, Sitar ki taan par, naache dil ke raag mein.\n\n[Outro]\nKhile phoolon se sapne, tujhse hai judaa, Manzil ke saayein, tere khayalon mein gungunaa."
+}

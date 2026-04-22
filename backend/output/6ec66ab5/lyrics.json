@@ -1,0 +1,59 @@
+{
+  "title": "Mumbai Ke Saavan",
+  "language": "hi",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Baarish ki boondein, yaadon mein ghulne lagi, shaam suhani si hai, kuch hone lagi..."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Bheega bheega sa yeh mausam, le aaya teri khushboo, sapnon ke sheher mein, dono milne lage hum."
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Dil ki dhadkanon mein, gungunane lagi vo baatein, jahan dekho tera chehra, hasi banke khaabon mein."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Mumbai ke saavan mein, pyaar barsa hai khule aam, tum ho mere paas, yeh baarish hai mera armaan."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Galiyaan bheegi si hain, leherati hain hawa mein, dil ki har pankhudi, khilne lagi is fiza mein."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Mumbai ke saavan mein, pyaar barsa hai khule aam, tum ho mere paas, yeh baarish hai mera armaan."
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Har boond mein hai tera aks, dil ki zameen pe likhi pyaari dastaan, sapnoko sach kar jaane kya keh gaya..."
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Mumbai ke saavan mein, pyaar barsa hai khule aam, tum ho mere paas, yeh baarish hai mera armaan."
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Baarish ke saaye tale, hum yunhi baithe rahein, bheega hua pyaar, khayangya sa jeevan mehakne lagein..."
+    }
+  ],
+  "metadata": {
+    "theme": "A romantic Bollywood song about monsoon rain in Mumbai",
+    "mood": "romantic",
+    "bpm": 90,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nBaarish ki boondein, yaadon mein ghulne lagi, shaam suhani si hai, kuch hone lagi...\n\n[Verse 1]\nBheega bheega sa yeh mausam, le aaya teri khushboo, sapnon ke sheher mein, dono milne lage hum.\n\n[Pre-Chorus]\nDil ki dhadkanon mein, gungunane lagi vo baatein, jahan dekho tera chehra, hasi banke khaabon mein.\n\n[Chorus]\nMumbai ke saavan mein, pyaar barsa hai khule aam, tum ho mere paas, yeh baarish hai mera armaan.\n\n[Verse 2]\nGaliyaan bheegi si hain, leherati hain hawa mein, dil ki har pankhudi, khilne lagi is fiza mein.\n\n[Chorus]\nMumbai ke saavan mein, pyaar barsa hai khule aam, tum ho mere paas, yeh baarish hai mera armaan.\n\n[Bridge]\nHar boond mein hai tera aks, dil ki zameen pe likhi pyaari dastaan, sapnoko sach kar jaane kya keh gaya...\n\n[Final Chorus]\nMumbai ke saavan mein, pyaar barsa hai khule aam, tum ho mere paas, yeh baarish hai mera armaan.\n\n[Outro]\nBaarish ke saaye tale, hum yunhi baithe rahein, bheega hua pyaar, khayangya sa jeevan mehakne lagein..."
+}

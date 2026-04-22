@@ -1,0 +1,59 @@
+{
+  "title": "Suraj Ke Saaye Mein",
+  "language": "hi",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Train ki cheekh, suraj dhalta, kahin door ek awaaz..."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Platform pe, hum mile jaise do raaste, \nTumhari aankhon mein, jalti thi khamoshi ke jasbe. \nHawa mein mehka tha wo lamha, \nHonthon pe kahani, dil ka tha raaz."
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Waqt tham sa gaya, pal yeh ruk sa gaya, \nTum saath ho toh, koi gham na raha."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Suraj ke saaye mein, hum hain tanha nahi, \nJab tak saath ho tum, chaandni bhi adhuri nahi. \nPyar ki galiyon mein, aaj hum chale, \nAankhon mein khwab hai, dil mein kuch naye."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Chalte chalte, tumhara haath tha mere haath mein, \nRuk gayi thi saansein, jab nazrein mili thi baat mein. \nTrain ki awazein, tham gayi thi piche, \nDil ki dhadkanon ka geet bajta tha meethe."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Suraj ke saaye mein, hum hain tanha nahi, \nJab tak saath ho tum, chaandni bhi adhuri nahi. \nPyar ki galiyon mein, aaj hum chale, \nAankhon mein khwab hai, dil mein kuch naye."
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Kishore kitabon si, khuli hai kahani, \nTanhayi ke maikhane se, nikal aaye hum diwani. \nAasman bhi muskuraya, phir na rukte hum kahin, \nTumhara saath milta, tha ek naya jeevan yahin."
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Suraj ke saaye mein, hum hain tanha nahi, \nJab tak saath ho tum, chaandni bhi adhuri nahi. \nPyar ki galiyon mein, aaj hum chale, \nAankhon mein khwab hai, dil mein kuch naye."
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Train chali, hum do mile faasle, \nSuraj dhal gaya, aur khatam hui saari baatein..."
+    }
+  ],
+  "metadata": {
+    "theme": "A romantic Bollywood song about a couple meeting at a train station during sunset, with melancholic yet hopeful melodies and poetic Hindi lyrics. Should be deeply emotional with harmonium, strings, and a powerful male vocal that echoes the golden era of Kishore Kumar.",
+    "mood": "romantic,emotional",
+    "bpm": 90,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nTrain ki cheekh, suraj dhalta, kahin door ek awaaz...\n\n[Verse 1]\nPlatform pe, hum mile jaise do raaste, \nTumhari aankhon mein, jalti thi khamoshi ke jasbe. \nHawa mein mehka tha wo lamha, \nHonthon pe kahani, dil ka tha raaz.\n\n[Pre-Chorus]\nWaqt tham sa gaya, pal yeh ruk sa gaya, \nTum saath ho toh, koi gham na raha.\n\n[Chorus]\nSuraj ke saaye mein, hum hain tanha nahi, \nJab tak saath ho tum, chaandni bhi adhuri nahi. \nPyar ki galiyon mein, aaj hum chale, \nAankhon mein khwab hai, dil mein kuch naye.\n\n[Verse 2]\nChalte chalte, tumhara haath tha mere haath mein, \nRuk gayi thi saansein, jab nazrein mili thi baat mein. \nTrain ki awazein, tham gayi thi piche, \nDil ki dhadkanon ka geet bajta tha meethe.\n\n[Chorus]\nSuraj ke saaye mein, hum hain tanha nahi, \nJab tak saath ho tum, chaandni bhi adhuri nahi. \nPyar ki galiyon mein, aaj hum chale, \nAankhon mein khwab hai, dil mein kuch naye.\n\n[Bridge]\nKishore kitabon si, khuli hai kahani, \nTanhayi ke maikhane se, nikal aaye hum diwani. \nAasman bhi muskuraya, phir na rukte hum kahin, \nTumhara saath milta, tha ek naya jeevan yahin.\n\n[Final Chorus]\nSuraj ke saaye mein, hum hain tanha nahi, \nJab tak saath ho tum, chaandni bhi adhuri nahi. \nPyar ki galiyon mein, aaj hum chale, \nAankhon mein khwab hai, dil mein kuch naye.\n\n[Outro]\nTrain chali, hum do mile faasle, \nSuraj dhal gaya, aur khatam hui saari baatein..."
+}

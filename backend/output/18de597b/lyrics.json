@@ -1,0 +1,59 @@
+{
+  "title": "Pita Ki Chhaya",
+  "language": "hi",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Harmonium ke saaz par, prem ki ek kahani\nJazbaaton ki baatein, chupke se sunani"
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Jab bachpan ki raahon mein, sapne sawarne lage\nEk musafir tha woh, raaste sambhalne lage\nKhud ko bhool kar, banaya mujhe apna sapna\nRaaton ki neend dekar, roshni ka diya jalaya"
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Uski aankhon ki chamak, mere jeet se judi thi\nMaun mein chhupi thi, sabse badi uski khushi"
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Pita ki chhaya hai, mere sapno ka aasra\nUske bina lagta jaise, adhura har raaz tha\nPita ki chhaya hai, mere safar ka humsafar\nDil se chhupka, uska pyaar amar"
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Khud k liye maangti dua, but pyaar uska milta raha\nApne dukh ko chhupakar, khushi ka khazana woh banata raha\nMitti ke ghar ko, mahal bana kar diya\nPita ke haath mein bas, ek tha dard ka diya"
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Pita ki chhaya hai, mere sapno ka aasra\nUske bina lagta jaise, adhura har raaz tha\nPita ki chhaya hai, mere safar ka humsafar\nDil se chhupka, uska pyaar amar"
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Zindagi ke safar mein, har mod par saath tha\nUski muskurahat mein, meri jeet ka raaz tha\nWaqt ki tarah behta, uska saara dukh tha\nPhir bhi uske chehre par, bas pyaar aur shukr tha"
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Pita ki chhaya hai, mere sapno ka aasra\nUske bina lagta jaise, adhura har raaz tha\nPita ki chhaya hai, mere safar ka humsafar\nDil se chhupka, uska pyaar amar"
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Harmonium ki dhun mei, guzar gaye vo pal\nPita ki chhaya ke tale, har khushi milti har hal"
+    }
+  ],
+  "metadata": {
+    "theme": "A soulful Bollywood song about a father's silent sacrifices for his child's future, with harmonium and strings, evoking tears and warmth",
+    "mood": "emotional,nostalgic",
+    "bpm": 75,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nHarmonium ke saaz par, prem ki ek kahani\nJazbaaton ki baatein, chupke se sunani\n\n[Verse 1]\nJab bachpan ki raahon mein, sapne sawarne lage\nEk musafir tha woh, raaste sambhalne lage\nKhud ko bhool kar, banaya mujhe apna sapna\nRaaton ki neend dekar, roshni ka diya jalaya\n\n[Pre-Chorus]\nUski aankhon ki chamak, mere jeet se judi thi\nMaun mein chhupi thi, sabse badi uski khushi\n\n[Chorus]\nPita ki chhaya hai, mere sapno ka aasra\nUske bina lagta jaise, adhura har raaz tha\nPita ki chhaya hai, mere safar ka humsafar\nDil se chhupka, uska pyaar amar\n\n[Verse 2]\nKhud k liye maangti dua, but pyaar uska milta raha\nApne dukh ko chhupakar, khushi ka khazana woh banata raha\nMitti ke ghar ko, mahal bana kar diya\nPita ke haath mein bas, ek tha dard ka diya\n\n[Chorus]\nPita ki chhaya hai, mere sapno ka aasra\nUske bina lagta jaise, adhura har raaz tha\nPita ki chhaya hai, mere safar ka humsafar\nDil se chhupka, uska pyaar amar\n\n[Bridge]\nZindagi ke safar mein, har mod par saath tha\nUski muskurahat mein, meri jeet ka raaz tha\nWaqt ki tarah behta, uska saara dukh tha\nPhir bhi uske chehre par, bas pyaar aur shukr tha\n\n[Final Chorus]\nPita ki chhaya hai, mere sapno ka aasra\nUske bina lagta jaise, adhura har raaz tha\nPita ki chhaya hai, mere safar ka humsafar\nDil se chhupka, uska pyaar amar\n\n[Outro]\nHarmonium ki dhun mei, guzar gaye vo pal\nPita ki chhaya ke tale, har khushi milti har hal"
+}

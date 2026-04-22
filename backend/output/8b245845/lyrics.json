@@ -1,0 +1,59 @@
+{
+  "title": "Sanjh Ke Saathi",
+  "language": "hi",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Suraj ke dhaagon mein rangin sapne,\nUs platform pe gungunaye hum,\nJahan ruki thi meri dastaan,\nAur chhodi thi tu apni kashti."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Jab dekha tha maine tujhe pehli dafa,\nPal mein saare rang ujale ho gaye,\nHawaon mein thi ek nayi si khushbu,\nAnkhon mein kuch anjaan se vaade the."
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Dheere dheere yeh dil kehne laga,\nTere bina main adhura hoon,\nTeri muskurahat mein chhupi hai,\nMeri har khushi, mera har sapna."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Sanjh ki pukar par aaye hum saathi,\nTeri baahon mein chhupa har ek gham,\nAnkahi baatein, bandhani raatien,\nAaj hum saath hain, kal ki chinta nahin."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Rok kar pal yein bas dekhun tujhe,\nTujhmein khoya har ek khayal mera,\nKuch bhi kahe jo duniya sari,\nHamare pyar ka hai alag hi phasana."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Sanjh ki pukar par aaye hum saathi,\nTeri baahon mein chhupa har ek gham,\nAnkahi baatein, bandhani raatien,\nAaj hum saath hain, kal ki chinta nahin."
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Nadiya ke kinare, yaadon mein safar,\nTere saath guzra, har pal hai amar,\nIn raahon mein mujhe bas tu chahiye,\nTere saath meri manzil hai kahin."
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Sanjh ki pukar par aaye hum saathi,\nTeri baahon mein chhupa har ek gham,\nAnkahi baatein, bandhani raatien,\nAaj hum saath hain, kal ki chinta nahin."
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Sanjh dhalti jaaye, khushbu leheraye,\nTeri yaadon mein kho jaaye hum,\nKuch palon ki baat hai yeh,\nPar is pal mein, bas tera hi saathi main."
+    }
+  ],
+  "metadata": {
+    "theme": "A romantic Bollywood song about a couple meeting at a train station during sunset, with melancholic yet hopeful melodies and poetic Hindi lyrics",
+    "mood": "romantic,emotional",
+    "bpm": 90,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nSuraj ke dhaagon mein rangin sapne,\nUs platform pe gungunaye hum,\nJahan ruki thi meri dastaan,\nAur chhodi thi tu apni kashti.\n\n[Verse 1]\nJab dekha tha maine tujhe pehli dafa,\nPal mein saare rang ujale ho gaye,\nHawaon mein thi ek nayi si khushbu,\nAnkhon mein kuch anjaan se vaade the.\n\n[Pre-Chorus]\nDheere dheere yeh dil kehne laga,\nTere bina main adhura hoon,\nTeri muskurahat mein chhupi hai,\nMeri har khushi, mera har sapna.\n\n[Chorus]\nSanjh ki pukar par aaye hum saathi,\nTeri baahon mein chhupa har ek gham,\nAnkahi baatein, bandhani raatien,\nAaj hum saath hain, kal ki chinta nahin.\n\n[Verse 2]\nRok kar pal yein bas dekhun tujhe,\nTujhmein khoya har ek khayal mera,\nKuch bhi kahe jo duniya sari,\nHamare pyar ka hai alag hi phasana.\n\n[Chorus]\nSanjh ki pukar par aaye hum saathi,\nTeri baahon mein chhupa har ek gham,\nAnkahi baatein, bandhani raatien,\nAaj hum saath hain, kal ki chinta nahin.\n\n[Bridge]\nNadiya ke kinare, yaadon mein safar,\nTere saath guzra, har pal hai amar,\nIn raahon mein mujhe bas tu chahiye,\nTere saath meri manzil hai kahin.\n\n[Final Chorus]\nSanjh ki pukar par aaye hum saathi,\nTeri baahon mein chhupa har ek gham,\nAnkahi baatein, bandhani raatien,\nAaj hum saath hain, kal ki chinta nahin.\n\n[Outro]\nSanjh dhalti jaaye, khushbu leheraye,\nTeri yaadon mein kho jaaye hum,\nKuch palon ki baat hai yeh,\nPar is pal mein, bas tera hi saathi main."
+}

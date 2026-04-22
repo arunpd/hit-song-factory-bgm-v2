@@ -1,0 +1,59 @@
+{
+  "title": "Sunset Ki Milne Wali Kahani",
+  "language": "hi",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Sanjh ki roshni mein, hai khilte hue armaan, \nYeh pal hai anjaan, phir bhi dil hai bekaraan..."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Station par khadi thi, us pal ki tasveer, \nGuzarti hawaon mein tha, uska ek asar ghazab, \nUsne palakkon se likhi, khamoshiyon ki ek geet, \nAankhein keh rahi thi, jo lab pe na aaye kabhi."
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Dil ki dhadkanon mein, baat chedi usne wahi, \nYeh milan hai ya takraar, bas suna tha kahin."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Surmayi shaam, dhalte hue sapne, \nEk nayi aasha, chhupi thi unki baatein, \nSitaron se sajti, us pal ki kahani, \nJahan mile hum, wahi bas jahan ho."
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Usne ruk kar dekha, meri taraf ek nazar, \nPyaar ki woh pehli si, thi jhalak phir se nayi, \nZindagi ki rail par, udan thi badi pyaari, \nHawaon ne hamari, khushboo se milayi."
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Surmayi shaam, dhalte hue sapne, \nEk nayi aasha, chhupi thi unki baatein, \nSitaron se sajti, us pal ki kahani, \nJahan mile hum, wahi bas jahan ho."
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Raahon mein phoolon ka, basera bana diya, \nAansu bhi muskuraye, jab tu mere paas tha, \nHawaon ka raaz tha, gamak rahi thi raag mein, \nDil ki duaon mein, naam tera tha har baat mein."
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Surmayi shaam, dhalte hue sapne, \nEk nayi aasha, chhupi thi unki baatein, \nSitaron se sajti, us pal ki kahani, \nJahan mile hum, wahi bas jahan ho."
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Tera intezaar hai, aankhon mein aaj bhi, \nUs milan ki yadon mein, basa hai tu abhi..."
+    }
+  ],
+  "metadata": {
+    "theme": "A romantic Bollywood song about a couple meeting at a train station during sunset, with melancholic yet hopeful melodies and poetic Hindi lyrics. Should be deeply emotional with harmonium, strings, and a powerful male vocal that echoes the golden era of Kishore Kumar.",
+    "mood": "romantic,emotional",
+    "bpm": 90,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nSanjh ki roshni mein, hai khilte hue armaan, \nYeh pal hai anjaan, phir bhi dil hai bekaraan...\n\n[Verse 1]\nStation par khadi thi, us pal ki tasveer, \nGuzarti hawaon mein tha, uska ek asar ghazab, \nUsne palakkon se likhi, khamoshiyon ki ek geet, \nAankhein keh rahi thi, jo lab pe na aaye kabhi.\n\n[Pre-Chorus]\nDil ki dhadkanon mein, baat chedi usne wahi, \nYeh milan hai ya takraar, bas suna tha kahin.\n\n[Chorus]\nSurmayi shaam, dhalte hue sapne, \nEk nayi aasha, chhupi thi unki baatein, \nSitaron se sajti, us pal ki kahani, \nJahan mile hum, wahi bas jahan ho.\n\n[Verse 2]\nUsne ruk kar dekha, meri taraf ek nazar, \nPyaar ki woh pehli si, thi jhalak phir se nayi, \nZindagi ki rail par, udan thi badi pyaari, \nHawaon ne hamari, khushboo se milayi.\n\n[Chorus]\nSurmayi shaam, dhalte hue sapne, \nEk nayi aasha, chhupi thi unki baatein, \nSitaron se sajti, us pal ki kahani, \nJahan mile hum, wahi bas jahan ho.\n\n[Bridge]\nRaahon mein phoolon ka, basera bana diya, \nAansu bhi muskuraye, jab tu mere paas tha, \nHawaon ka raaz tha, gamak rahi thi raag mein, \nDil ki duaon mein, naam tera tha har baat mein.\n\n[Final Chorus]\nSurmayi shaam, dhalte hue sapne, \nEk nayi aasha, chhupi thi unki baatein, \nSitaron se sajti, us pal ki kahani, \nJahan mile hum, wahi bas jahan ho.\n\n[Outro]\nTera intezaar hai, aankhon mein aaj bhi, \nUs milan ki yadon mein, basa hai tu abhi..."
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Chhatrapati Ki Shourya Gatha",
+  "language": "hi-MR",
+  "sections": [
+    {
+      "type": "intro",
+      "label": "Intro",
+      "lyrics": "Dhol tasha ki dhun pe, ghoonj uthi har gali, Jai Shivaji, Jai Shivaji"
+    },
+    {
+      "type": "verse",
+      "label": "Verse 1",
+      "lyrics": "Marathwada ki mitti, veer saga sunati, Shivaji Maharaj ka shaurya hai amar\nGhode ki samay baje, talwar ki chamakti dhaar, bijli ki tarah woh aaye, vijay ka udghosh kara"
+    },
+    {
+      "type": "pre_chorus",
+      "label": "Pre-Chorus",
+      "lyrics": "Gad kille ki deewarein bhi, unki kahani gaa rahi hain\nSwarajya ka sapna unhone dekha, har ek dil mein aag jaaga rahi hain"
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Shivaji ki dharti, veeron ka ek yeh granth\nJai Shivaji, Jai Shivaji, mit jaayega har andh\n(Repeat Hook x2)"
+    },
+    {
+      "type": "verse",
+      "label": "Verse 2",
+      "lyrics": "Ranbhoomi mein veer shiromani, sab unki jai jaikaar karein\nDusht kaant ko maarein, swarajya ka bhagwa fuharein"
+    },
+    {
+      "type": "chorus",
+      "label": "Chorus",
+      "lyrics": "Shivaji ki dharti, veeron ka ek yeh granth\nJai Shivaji, Jai Shivaji, mit jaayega har andh\n(Repeat Hook x2)"
+    },
+    {
+      "type": "bridge",
+      "label": "Bridge",
+      "lyrics": "Trumpet ki dhun mein, veeron ka raag hai bajta\nChhatrapati ke naam par, har jagah swarg hai sajta"
+    },
+    {
+      "type": "chorus",
+      "label": "Final Chorus",
+      "lyrics": "Shivaji ki dharti, veeron ka ek yeh granth\nJai Shivaji, Jai Shivaji, mit jaayega har andh\n(Repeat Hook x2)"
+    },
+    {
+      "type": "outro",
+      "label": "Outro",
+      "lyrics": "Dhol tasha ki dhun me, yunhi ghoonjti rahe zameen, Jai Shivaji, Jai Bhavani"
+    }
+  ],
+  "metadata": {
+    "theme": "A Marathi folk-fusion song about the bravery of Chhatrapati Shivaji Maharaj, with war drums, trumpets, and a powerful chorus. Blend traditional Marathi dhol-tasha beats with modern cinematic orchestration. The lyrics should evoke the spirit of the Maratha countryside and the legacy of the Maratha empire.",
+    "mood": "powerful,inspiring",
+    "bpm": 110,
+    "model_used": "gpt-4o",
+    "local": false
+  },
+  "lyrics_text": "[Intro]\nDhol tasha ki dhun pe, ghoonj uthi har gali, Jai Shivaji, Jai Shivaji\n\n[Verse 1]\nMarathwada ki mitti, veer saga sunati, Shivaji Maharaj ka shaurya hai amar\nGhode ki samay baje, talwar ki chamakti dhaar, bijli ki tarah woh aaye, vijay ka udghosh kara\n\n[Pre-Chorus]\nGad kille ki deewarein bhi, unki kahani gaa rahi hain\nSwarajya ka sapna unhone dekha, har ek dil mein aag jaaga rahi hain\n\n[Chorus]\nShivaji ki dharti, veeron ka ek yeh granth\nJai Shivaji, Jai Shivaji, mit jaayega har andh\n(Repeat Hook x2)\n\n[Verse 2]\nRanbhoomi mein veer shiromani, sab unki jai jaikaar karein\nDusht kaant ko maarein, swarajya ka bhagwa fuharein\n\n[Chorus]\nShivaji ki dharti, veeron ka ek yeh granth\nJai Shivaji, Jai Shivaji, mit jaayega har andh\n(Repeat Hook x2)\n\n[Bridge]\nTrumpet ki dhun mein, veeron ka raag hai bajta\nChhatrapati ke naam par, har jagah swarg hai sajta\n\n[Final Chorus]\nShivaji ki dharti, veeron ka ek yeh granth\nJai Shivaji, Jai Shivaji, mit jaayega har andh\n(Repeat Hook x2)\n\n[Outro]\nDhol tasha ki dhun me, yunhi ghoonjti rahe zameen, Jai Shivaji, Jai Bhavani"
+}

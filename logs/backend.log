@@ -1,0 +1,370 @@
+Starting Hit Song Factory Backend on port 8080...
+Starting Hit Song Factory Backend on port 8080...
+Starting Hit Song Factory Backend on port 8080...
+Starting Hit Song Factory Backend on port 8080...
+Starting Hit Song Factory Backend on port 8080...
+Starting Hit Song Factory Backend on port 8080...
+Starting Hit Song Factory Backend on port 8080...
+INFO:     127.0.0.1:50263 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50272 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50296 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50396 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50403 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50404 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50400 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50409 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51080 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51084 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51087 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51092 - "GET /api/remix HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:51118 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51125 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51131 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51136 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51138 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51140 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51165 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51167 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51169 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51207 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51209 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51211 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51279 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51283 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51285 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51342 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51345 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51347 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51405 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51407 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51409 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+Starting Hit Song Factory Backend on port 8080...
+INFO:     127.0.0.1:51444 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51452 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51454 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51478 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51480 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51501 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51503 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51524 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51526 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51558 - "GET /api/jobs/2804a3b5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51560 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51562 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+Starting Hit Song Factory Backend on port 8080...
+INFO:     127.0.0.1:51567 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51574 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51579 - "GET /api/jobs/2f825b7c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51581 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51583 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51599 - "GET /api/jobs/2f825b7c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51601 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51603 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51615 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51617 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+Starting Hit Song Factory Backend on port 8080...
+INFO:     127.0.0.1:51622 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51629 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51633 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51635 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51637 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51678 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51680 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51682 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51724 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51727 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51729 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51761 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51763 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51765 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51771 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51773 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51775 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51796 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51798 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51815 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51817 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51835 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51837 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51859 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51861 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51878 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51880 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51898 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51900 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51924 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51926 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51943 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51945 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51965 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51967 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51995 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51997 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52016 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52018 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52044 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52046 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52068 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52070 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52094 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52114 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52116 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52136 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52138 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52161 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52163 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52181 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52183 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52201 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52203 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52227 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52229 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52249 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52251 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52272 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52305 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52307 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52319 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52320 - "GET /api/download/3c59c93b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52322 - "GET /api/download/0c1447ef/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52329 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52324 - "GET /api/download/77673368/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52325 - "GET /api/download/6ec66ab5/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52331 - "GET /api/download/868adce1/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52338 - "GET /api/download/136f31a4/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52340 - "GET /api/download/ca2a4367/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52342 - "GET /api/download/0e26cdf0/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52343 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52348 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52357 - "GET /api/download/0e26cdf0/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52361 - "GET /api/download/ca2a4367/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52374 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52375 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52376 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52382 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52384 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52403 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52405 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52425 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52427 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52449 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52451 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52470 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52472 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52493 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52495 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52517 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52519 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52538 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52540 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52563 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52565 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52587 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52589 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52608 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52610 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52629 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52631 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52653 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52655 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52674 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52696 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52698 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52715 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52717 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52742 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52766 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52767 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52768 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52770 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52776 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52779 - "GET /api/download/0c1447ef/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52781 - "GET /api/download/3c59c93b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52783 - "GET /api/download/77673368/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52785 - "GET /api/download/6ec66ab5/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52786 - "GET /api/download/868adce1/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52789 - "GET /api/download/136f31a4/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52792 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52795 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:52802 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52804 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52828 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52845 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52847 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52852 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52868 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52870 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52888 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52890 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52928 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52930 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52953 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52972 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52974 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52994 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53015 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53017 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53034 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53036 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53053 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53055 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53074 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53076 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53095 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53097 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53120 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53140 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53157 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53159 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53177 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53179 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53196 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53198 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53217 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53219 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53237 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53239 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53256 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53258 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53281 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53282 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53283 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53285 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53292 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53294 - "GET /api/download/0c1447ef/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53304 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53306 - "GET /api/download/0e26cdf0/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53309 - "GET /api/download/0e26cdf0/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53326 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53328 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53347 - "GET /api/jobs/da173f10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53349 - "GET /api/jobs/6258213b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56269 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56270 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56271 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56273 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56275 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56278 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56281 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56455 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56457 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56466 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56473 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56477 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56479 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56489 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56495 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56499 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56503 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56513 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56516 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56523 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56528 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56531 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56537 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56545 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56549 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56552 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56558 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56561 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56570 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56572 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56578 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56583 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56587 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56593 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56600 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56603 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56607 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56628 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56631 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56642 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56647 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56650 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56653 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56658 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56661 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56665 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56670 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56675 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56687 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56692 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56696 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56703 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56708 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56718 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56721 - "GET /api/jobs/8b245845 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56767 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56771 - "GET /api/jobs/3ef90f1b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56784 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56786 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56801 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56814 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56827 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56844 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56845 - "GET /api/download/3c59c93b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56847 - "GET /api/download/6ec66ab5/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56854 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56849 - "GET /api/download/0c1447ef/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56850 - "GET /api/download/77673368/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56856 - "GET /api/download/868adce1/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56865 - "GET /api/download/136f31a4/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56867 - "GET /api/download/868adce1/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56869 - "GET /api/download/ca2a4367/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56871 - "GET /api/download/77673368/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56873 - "GET /api/download/0c1447ef/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56875 - "GET /api/download/0e26cdf0/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56877 - "GET /api/download/136f31a4/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56880 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56883 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56890 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56894 - "GET /api/download/3ef90f1b/final.mp3 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56907 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56921 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56935 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56946 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56957 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56971 - "GET /api/jobs/16d66be9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56990 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56993 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56997 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57006 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57008 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57027 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57040 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57054 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57066 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57078 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57089 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57100 - "GET /api/jobs/18de597b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57113 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57115 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57136 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57140 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57157 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57176 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57195 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57213 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57227 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57240 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57251 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57264 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57267 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57273 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57282 - "GET /api/genres HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57293 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57311 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57324 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
