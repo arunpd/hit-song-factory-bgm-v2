@@ -368,3 +368,4 @@ INFO:     127.0.0.1:57282 - "GET /api/genres HTTP/1.1" 200 OK
 INFO:     127.0.0.1:57293 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
 INFO:     127.0.0.1:57311 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
 INFO:     127.0.0.1:57324 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57340 - "GET /api/jobs/ede912d0 HTTP/1.1" 200 OK
