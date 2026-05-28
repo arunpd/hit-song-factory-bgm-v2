@@ -2,6 +2,7 @@
 Hit Song Factory — Lyrics Generator
 Uses OpenAI GPT-4 as primary, local LLM as fallback.
 Generates structured lyrics with verse/chorus/bridge sections.
+Everything is inferred from the user's concept — no genre presets.
 """
 import json
 import logging
@@ -39,27 +40,24 @@ class SongStructure:
         }
 
 
-LYRICS_SYSTEM_PROMPT = """You are a world-class songwriter specializing in {genre_description}.
+LYRICS_SYSTEM_PROMPT = """You are a world-class songwriter.
 You write lyrics for commercial-grade songs that can become hits.
 
-Your task: Generate lyrics for a {language_name} song based on the user's concept.
+Your task: Generate lyrics for a song based on the user's concept.
 
 IMPORTANT RULES:
-1. Write in {language_name} language. If bilingual (Hinglish), mix naturally.
+1. Write in the natural language for the concept (Hindi for Bollywood, English for Western, etc.)
 2. Structure the song properly with [Verse], [Chorus], [Bridge], [Pre-Chorus], [Outro] sections.
 3. Each verse should be 4-8 lines. Chorus should be catchy and repeatable (4-6 lines).
 4. Include a hook — one memorable line the chorus repeats.
-5. Match the mood: {mood}
-6. BPM target: {bpm} — adjust syllable density accordingly.
-7. Consider singability — avoid tongue-twisters, use natural phrasing.
-8. For Bollywood: use poetic imagery, metaphors, and emotional depth.
-9. For Hip-Hop: use wordplay, internal rhymes, and rhythmic flow.
-10. For Devotional: use reverence, spiritual imagery, and traditional phrasing.
+5. Match the mood and setting described in the concept.
+6. Consider singability — avoid tongue-twisters, use natural phrasing.
+7. Use poetic imagery, metaphors, and emotional depth.
 
 Return ONLY valid JSON (no markdown, no code fences):
 {{
   "title": "Song Title",
-  "language": "language code",
+  "language": "language code (hi, en, pa, ta, te, mr, bn, ur, etc.)",
   "sections": [
     {{"type": "intro", "label": "Intro", "lyrics": "lyrics here..."}},
     {{"type": "verse", "label": "Verse 1", "lyrics": "lyrics here..."}},
@@ -72,29 +70,6 @@ Return ONLY valid JSON (no markdown, no code fences):
     {{"type": "outro", "label": "Outro", "lyrics": "lyrics here..."}}
   ]
 }}"""
-
-LANGUAGE_NAMES = {
-    "hi": "Hindi",
-    "en": "English",
-    "bn": "Bengali",
-    "ta": "Tamil",
-    "te": "Telugu",
-    "mr": "Marathi",
-    "gu": "Gujarati",
-    "kn": "Kannada",
-    "ml": "Malayalam",
-    "pa": "Punjabi",
-    "ur": "Urdu",
-    "es": "Spanish",
-    "fr": "French",
-    "de": "German",
-    "ja": "Japanese",
-    "ko": "Korean",
-    "zh": "Chinese",
-    "pt": "Portuguese",
-    "ru": "Russian",
-    "ar": "Arabic",
-}
 
 
 def _get_client(use_local: bool = False) -> AsyncOpenAI:
@@ -109,23 +84,17 @@ def _get_client(use_local: bool = False) -> AsyncOpenAI:
 
 async def generate_lyrics(
     concept: str,
-    genre_description: str,
     language: str = "hi",
     mood: str = "emotional",
     bpm: int = 100,
     use_local: bool = False,
     custom_instructions: str = "",
 ) -> SongStructure:
-    """Generate structured song lyrics using LLM."""
-
-    language_name = LANGUAGE_NAMES.get(language, language)
-
-    system_msg = LYRICS_SYSTEM_PROMPT.format(
-        genre_description=genre_description,
-        language_name=language_name,
-        mood=mood,
-        bpm=bpm,
-    )
+    """Generate structured song lyrics using LLM.
+    
+    Everything is inferred from the concept — no genre presets.
+    """
+    system_msg = LYRICS_SYSTEM_PROMPT
 
     if custom_instructions:
         system_msg += f"\n\nAdditional instructions: {custom_instructions}"
@@ -153,7 +122,6 @@ async def generate_lyrics(
         # Clean up potential markdown code fences
         if content.startswith("```"):
             lines = content.split("\n")
-            # Remove first and last fence lines
             content = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
 
         data = json.loads(content)
@@ -174,22 +142,20 @@ async def generate_lyrics(
     except json.JSONDecodeError as e:
         logger.error(f"Failed to parse lyrics JSON: {e}")
         logger.error(f"Raw content: {content[:500]}")
-        # Retry with local if remote failed
         if not use_local:
             logger.info("Retrying with local LLM...")
             return await generate_lyrics(
-                concept, genre_description, language, mood, bpm,
+                concept, language, mood, bpm,
                 use_local=True, custom_instructions=custom_instructions,
             )
         raise
 
     except Exception as e:
         logger.error(f"Lyrics generation failed: {e}")
-        # Fallback to local if remote failed
         if not use_local:
             logger.info("OpenAI failed, falling back to local LLM...")
             return await generate_lyrics(
-                concept, genre_description, language, mood, bpm,
+                concept, language, mood, bpm,
                 use_local=True, custom_instructions=custom_instructions,
             )
         raise

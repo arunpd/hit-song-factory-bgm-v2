@@ -14,9 +14,9 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_model: str = "gpt-4o"
 
-    # Local LLM fallback
-    local_llm_url: str = "http://localhost:11434/v1"
-    local_llm_model: str = "gemma3:27b"
+    # Local LLM fallback (LM Studio)
+    local_llm_url: str = "http://localhost:1234/v1"
+    local_llm_model: str = "qwen/qwen3.6-35b-a3b"
 
     # ACE-Step
     acestep_api_url: str = "http://127.0.0.1:8001"
@@ -31,7 +31,6 @@ class Settings(BaseSettings):
     )
     output_dir: Path = Path("./output")
     voices_dir: Path = Path("./voices")
-    genres_dir: Path = Path("./genres")
 
     # Audio
     output_sample_rate: int = 44100
@@ -52,4 +51,3 @@ settings = Settings()
 # Ensure directories exist
 settings.output_dir.mkdir(parents=True, exist_ok=True)
 settings.voices_dir.mkdir(parents=True, exist_ok=True)
-settings.genres_dir.mkdir(parents=True, exist_ok=True)
