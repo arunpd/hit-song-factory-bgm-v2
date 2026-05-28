@@ -87,17 +87,42 @@ def should_skip(concept_text):
 # ─── Concept Selection ───────────────────────────────────────────────────────
 
 def get_next_concept():
-    """Pick the next concept, rotating through categories."""
+    """Pick the next concept, rotating through categories and skipping used ones."""
     pool = load_json(CONCEPT_POOL_FILE)
     categories = [k for k in pool if k not in ("version", "last_used_index")]
-    category = random.choice(categories)
-    concepts = pool[category]
-    idx = pool.get("last_used_index", -1) + 1
-    if idx >= len(concepts):
-        idx = 0
-    pool["last_used_index"] = idx
-    save_json(CONCEPT_POOL_FILE, pool)
-    return concepts[idx], category
+    history = load_json(HISTORY_FILE)
+    recent_concepts = [s.get("concept", "")[:80].strip().lower() for s in history.get("generated_songs", [])[-50:]]
+
+    # Try up to 3 random categories before giving up
+    for _ in range(3):
+        category = random.choice(categories)
+        concepts = pool[category]
+        # Build per-category last_used_index tracking
+        key = f"{category}_last_used_index"
+        idx = pool.get(key, -1) + 1
+
+        # Scan forward for a concept not in history
+        attempts = 0
+        while attempts < len(concepts):
+            actual_idx = idx % len(concepts)
+            candidate = concepts[actual_idx]["concept"]
+            candidate_key = candidate[:80].strip().lower()
+
+            if candidate_key not in recent_concepts:
+                # Found a fresh concept — update index and return
+                pool[key] = actual_idx
+                save_json(CONCEPT_POOL_FILE, pool)
+                return concepts[actual_idx], category
+
+            idx += 1
+            attempts += 1
+
+        # All concepts in this category are used — reset and try next category
+        pool[key] = -1
+        save_json(CONCEPT_POOL_FILE, pool)
+
+    log.warning("⚠️  No fresh concepts found in any category — pool may be exhausted")
+    return None, None
 
 
 def expand_concept_pool():
@@ -264,21 +289,16 @@ def run_one_cycle():
 
     # Get next concept
     concept_data, category = get_next_concept()
+    if concept_data is None:
+        log.warning("⚠️  No fresh concepts available — pool exhausted")
+        return False
+
     concept = concept_data["concept"]
     genre = concept_data["genre"]
     voice = concept_data["voice"]
     mood = concept_data.get("mood")
     bpm = concept_data.get("bpm")
     duration = concept_data.get("duration") or DEFAULT_DURATION
-
-    # Deduplicate check
-    if should_skip(concept):
-        log.info("ℹ️  Concept already in history — skipping (rotating to next)")
-        # Mark as used to force rotation
-        pool = load_json(CONCEPT_POOL_FILE)
-        pool["last_used_index"] = (pool.get("last_used_index", -1) + 1) % len(pool.get(category, []))
-        save_json(CONCEPT_POOL_FILE, pool)
-        return False
 
     log.info("=" * 60)
     log.info(f"📝 Category: {category}")
