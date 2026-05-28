@@ -41,16 +41,16 @@ sleep 2
 
 # 3. Start Frontend
 echo ""
-echo "🌐 Starting frontend on http://localhost:3000..."
+echo "🌐 Starting frontend on http://localhost:3010..."
 cd "$FRONTEND_DIR"
-npx next dev -p 3000 &
+npx next dev -p 3010 &
 FRONTEND_PID=$!
 echo "   PID: $FRONTEND_PID"
 
 echo ""
 echo "========================================="
 echo "  🏭 Hit Song Factory is running!"
-echo "  🌐 UI:        http://localhost:3000"
+echo "  🌐 UI:        http://localhost:3010"
 echo "  🔧 API:       http://localhost:8080"
 echo "  🎵 ACE-Step:  http://127.0.0.1:8001"
 echo "========================================="
