@@ -31,7 +31,7 @@ from core.pipeline import (
     convert_format,
 )
 from core.lyrical_video_generator import LyricalVideoGenerator
-from core.genre_engine import build_caption, infer_language
+from core.genre_engine import build_caption, infer_language, build_bgm_caption
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -123,6 +123,26 @@ class GenerateRequest(BaseModel):
     render_youtube: bool = False
     youtube_title: str | None = None
     image_path: str | None = None
+
+
+class GenerateBGMRequest(BaseModel):
+    vibe: str  # "A tech review video about the new iPhone — sleek, modern, informative"
+    energy: str = "chill"  # ambient, chill, upbeat, intense
+    instruments: list | None = None  # specific instruments or null for auto-select
+    duration: int = 120  # seconds (default 2 min)
+    loopable: bool = True  # seamless loop structure
+    do_mastering: bool = True
+
+
+class GenerateBGMResult(BaseModel):
+    job_id: str
+    status: str
+    caption: str
+    vibe: str
+    energy: str
+    instruments: list | None = None
+    duration: int
+    loopable: bool
 
 
 class LyricsPreviewRequest(BaseModel):
@@ -412,6 +432,142 @@ async def process_lyrical_video_job(job_id: str, req: LyricalVideoRequest):
         update("failed", "Unexpected error — check server logs")
 
 
+# ── BGM Job Processor ─────────────────────────────────────────────
+
+async def process_bgm_job(job_id: str, req: GenerateBGMRequest):
+    """Generate instrumental background music for YouTube video.
+
+    Key differences from regular song generation:
+    - NO vocals (instrumental only)
+    - Loop-friendly structure (no dramatic endings)
+    - Sits under voiceover (not competing for attention)
+    - Consistent energy throughout
+    """
+    job = jobs[job_id]
+
+    def update(status: str, progress: str):
+        job["status"] = status
+        job["progress"] = progress
+        logger.info(f"[{job_id}] {status}: {progress}")
+        _save_jobs()
+
+    try:
+        duration = req.duration or 120
+        default_bpm = 90  # will be overridden by energy level in caption
+
+        job_dir = settings.output_dir / job_id
+        job_dir.mkdir(parents=True, exist_ok=True)
+
+        # Step 1: Build BGM caption (no vocals, loop-friendly)
+        update("building_prompt", "Building BGM prompt...")
+        caption = build_bgm_caption(
+            vibe=req.vibe,
+            energy=req.energy,
+            instruments=req.instruments,
+            duration=duration,
+            loopable=req.loopable,
+        )
+
+        job["caption"] = caption
+
+        # Step 2: Generate instrumental music via ACE-Step
+        update("generating_music", f"Generating BGM ({duration}s)...")
+        try:
+            result = await acestep.generate_and_wait(
+                caption=caption,
+                lyrics="",  # NO LYRICS — instrumental only
+                bpm=default_bpm,
+                key_scale="C",
+                time_signature="4/4",
+                duration=duration,
+                vocal_language="",  # NO VOCALS
+                audio_format="wav",
+            )
+        except Exception as e:
+            logger.error(f"ACE-Step BGM generation failed: {e}")
+            update("failed", f"Music generation failed: {str(e)}")
+            return
+
+        # Get the generated audio file from ACE-Step result
+        result_str = result.get("result", "[]")
+        try:
+            if isinstance(result_str, str):
+                result_data = json.loads(result_str)
+            else:
+                result_data = result_str
+        except json.JSONDecodeError:
+            result_data = []
+
+        audio_path = None
+        if isinstance(result_data, list) and result_data:
+            audio_path = result_data[0].get("file")
+        elif isinstance(result_data, dict):
+            audio_path = result_data.get("file")
+
+        if not audio_path:
+            update("failed", f"No audio file in ACE-Step result: {result_str[:200]}")
+            return
+
+        # Download audio from ACE-Step
+        raw_dest = job_dir / "raw_output.wav"
+        try:
+            await acestep.download_audio(audio_path, raw_dest)
+            logger.info(f"Downloaded BGM audio to {raw_dest}")
+        except Exception as e:
+            logger.error(f"BGM audio download failed: {e}")
+            update("failed", f"Audio download failed: {str(e)}")
+            return
+
+        # Step 3: Mastering (optional)
+        final_audio = raw_dest
+        if req.do_mastering:
+            update("mastering", "Applying BGM mastering...")
+            mastered_path = job_dir / "mastered.wav"
+            try:
+                final_audio = await apply_mastering(raw_dest, mastered_path)
+            except Exception as e:
+                logger.warning(f"BGM mastering failed, using raw output: {e}")
+                final_audio = raw_dest
+
+        # Step 4: Convert to MP3 (default for BGM)
+        update("converting", "Converting to MP3...")
+        mp3_path = job_dir / "final.mp3"
+        try:
+            final_audio = await convert_format(final_audio, mp3_path, "mp3")
+        except Exception as e:
+            logger.warning(f"BGM conversion failed, using WAV: {e}")
+            final_audio = raw_dest
+
+        # Done!
+        update("completed", "BGM generation complete!")
+        job["completed_at"] = datetime.now().isoformat()
+        job["result"] = {
+            "title": f"BGM: {req.vibe[:50]}",
+            "audio_file": str(final_audio),
+            "caption": caption,
+            "vibe": req.vibe,
+            "energy": req.energy,
+            "instruments": req.instruments,
+            "bpm": default_bpm,
+            "duration": duration,
+            "loopable": req.loopable,
+            "format": "mp3",
+            "job_dir": str(job_dir),
+        }
+        _save_jobs()
+
+    except (NameError, AttributeError, KeyError, TypeError) as e:
+        logger.error(
+            f"Job {job_id} FAILED: {type(e).__name__}: {e}\n"
+            f"{traceback.format_exc()}"
+        )
+        update("failed", f"{type(e).__name__}: {e}")
+
+    except Exception as e:
+        logger.exception(f"Job {job_id} crashed unexpectedly")
+        update("failed", "Unexpected error — check server logs")
+
+
 # ── API Endpoints ────────────────────────────────────────────────
 
 @app.get("/api/health")
@@ -540,6 +696,56 @@ async def generate_lyrical_video(req: LyricalVideoRequest, background_tasks: Bac
 
     background_tasks.add_task(process_lyrical_video_job, job_id, req)
     return {"job_id": job_id, "status": "queued"}
+
+
+@app.post("/api/generate-bgm")
+async def generate_bgm(req: GenerateBGMRequest, background_tasks: BackgroundTasks):
+    """Generate instrumental background music for YouTube video."""
+    job_id = str(uuid.uuid4())[:8]
+
+    jobs[job_id] = {
+        "job_id": job_id,
+        "status": "queued",
+        "progress": "Queued for BGM generation...",
+        "created_at": datetime.now().isoformat(),
+        "completed_at": None,
+        "error": None,
+        "result": None,
+        "request": req.model_dump(),
+    }
+    _save_jobs()
+
+    background_tasks.add_task(process_bgm_job, job_id, req)
+    return {"job_id": job_id, "status": "queued"}
+
+
+@app.get("/api/bgm-jobs/{job_id}")
+async def get_bgm_job(job_id: str):
+    """Poll BGM job status."""
+    job = jobs.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="BGM job not found")
+    return {
+        "status": job["status"],
+        "progress": job.get("progress", ""),
+        "result": job.get("result"),
+        "error": job.get("error"),
+    }
+
+
+@app.get("/api/bgm-jobs/{job_id}/audio")
+async def get_bgm_audio(job_id: str):
+    """Download BGM audio file."""
+    job = jobs.get(job_id)
+    if not job or not job.get("result"):
+        raise HTTPException(status_code=404, detail="Job not found")
+    audio_file = job["result"].get("audio_file", "")
+    if not audio_file:
+        raise HTTPException(status_code=404, detail="No audio file")
+    file_path = Path(audio_file)
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="Audio file not found")
+    return FileResponse(file_path, media_type="audio/mpeg", filename="bgm.mp3")
 
 
 @app.get("/api/download/{job_id}/{filename}")

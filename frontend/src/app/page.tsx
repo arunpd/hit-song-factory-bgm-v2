@@ -5,6 +5,7 @@ import { Sidebar, TopBar, Sticker, Waveform, CoverArt, SongRow, PlayerBar, LiveW
 import { getDownloadUrl } from "@/lib/api";
 import { RemixPage } from "@/components/RemixPage";
 import { ClonePage } from "@/components/ClonePage";
+import { BgmPage } from "@/components/BgmPage";
 
 export default function HomePage() {
   const s = useSongCreator();
@@ -22,6 +23,7 @@ export default function HomePage() {
         {s.activeTab === "home" && <StudioDashboard s={s} />}
         {s.activeTab === "remix" && <RemixPage />}
         {s.activeTab === "clone" && <ClonePage />}
+        {s.activeTab === "bgm" && <BgmPage onNavigate={s.setActiveTab} />}
         {s.activeTab === "library" && <LibraryPage s={s} />}
         <PlayerBar />
       </div>
@@ -66,11 +68,12 @@ function StudioDashboard({ s }: { s: ReturnType<typeof useSongCreator> }) {
         </div>
 
         {/* Quick actions */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginBottom: 32 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 32 }}>
           {[
             { icon: "✦", title: "New Song", desc: "AI-composed from your concept", color: "var(--acid)", tab: "create" },
-            { icon: "↻", title: "Remix", desc: "Transform existing audio", color: "var(--cyan)", tab: "remix" },
-            { icon: "🎙", title: "Voice Clone", desc: "Sing in any voice", color: "var(--violet)", tab: "clone" },
+            { icon: "♪", title: "Background Music", desc: "Instrumental tracks for your videos", color: "var(--cyan)", tab: "bgm" },
+            { icon: "↻", title: "Remix", desc: "Transform existing audio", color: "var(--violet)", tab: "remix" },
+            { icon: "🎙", title: "Voice Clone", desc: "Sing in any voice", color: "var(--hot)", tab: "clone" },
           ].map((item, i) => (
             <div key={i} className="card" style={{
               padding: 24, cursor: "pointer",
@@ -120,12 +123,14 @@ function StudioDashboard({ s }: { s: ReturnType<typeof useSongCreator> }) {
         {/* Features grid */}
         <div style={{ marginTop: 48 }}>
           <h3 className="display" style={{ fontSize: 24, marginBottom: 16 }}>WHAT YOU CAN DO</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
             {[
               { title: "AI Song Generation", desc: "Text-to-song in any genre or mood", icon: "🎵" },
+              { title: "Background Music", desc: "Instrumental tracks for YouTube videos", icon: "♪" },
               { title: "Lyric Writing", desc: "AI-composed lyrics in any language", icon: "✍️" },
               { title: "Voice Cloning", desc: "Generate songs in any voice", icon: "🎙️" },
               { title: "Lyrical Videos", desc: "Animated music videos with synced lyrics", icon: "🎬" },
+              { title: "Remix", desc: "Transform existing audio with AI", icon: "↻" },
             ].map((f, i) => (
               <div key={i} style={{
                 display: "flex", gap: 14, padding: 16,

@@ -10,7 +10,7 @@ export type Step = "create" | "progress";
 export function useSongCreator() {
   // ── Tab / Navigation ──────────────────────────────────────────────
   const [step, setStep] = useState<Step>("create");
-  const [activeTab, setActiveTab] = useState<"home" | "create" | "remix" | "clone" | "library">("home");
+  const [activeTab, setActiveTab] = useState<"home" | "create" | "remix" | "clone" | "bgm" | "library">("home");
 
   // ── Genre state ───────────────────────────────────────────────────
   const [genres, setGenres] = useState<Genre[]>([]);

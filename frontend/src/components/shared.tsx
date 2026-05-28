@@ -128,7 +128,8 @@ const navItems = [
   { id: "create", label: "Create", icon: "✦", highlight: true },
   { id: "remix", label: "Remix", icon: "↻" },
   { id: "clone", label: "Voice Clone", icon: "🎙" },
-  { id: "library", label: "My Songs", icon: "♪" },
+  { id: "bgm", label: "BGM", icon: "♪" },
+  { id: "library", label: "My Songs", icon: "♫" },
 ];
 
 export function Sidebar({ current, onNav }: { current: string; onNav: (id: string) => void }) {

@@ -163,3 +163,48 @@ export async function remixSong(formData: FormData): Promise<{ job_id: string }>
   }
   return res.json();
 }
+
+// ── BGM (Background Music) ────────────────────────────────────────
+
+export interface BgmJob {
+  job_id: string;
+  status: string;
+  progress: string;
+  created_at: string;
+  completed_at: string | null;
+  error: string | null;
+  result: {
+    title: string;
+    audio_file: string;
+    caption: string;
+    vibe: string;
+    energy: string;
+    instruments: string[];
+    bpm: number;
+    duration: number;
+    loopable: boolean;
+    format: string;
+    job_dir: string;
+  } | null;
+  request?: Record<string, unknown>;
+}
+
+export interface GenerateBgmPayload {
+  vibe: string;
+  energy: "ambient" | "chill" | "upbeat" | "intense";
+  instruments?: string[];
+  duration: number;
+  loopable: boolean;
+  do_mastering?: boolean;
+}
+
+export async function generateBGM(payload: GenerateBgmPayload): Promise<{ job_id: string }> {
+  return apiFetch("/generate-bgm", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function fetchBgmJob(jobId: string): Promise<BgmJob> {
+  return apiFetch(`/jobs/${jobId}`);
+}

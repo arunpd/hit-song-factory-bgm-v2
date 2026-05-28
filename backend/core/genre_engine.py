@@ -164,3 +164,140 @@ def get_genre(name: str) -> dict:
 def list_genres() -> list[dict]:
     """Legacy: return empty list — no genre presets."""
     return []
+
+
+# ── BGM (Background Music) Engine ──────────────────────────────────
+# For YouTube video background music — instrumental, loop-friendly,
+# sits under voiceover without competing for attention.
+
+ENERGY_LEVELS = {
+    "ambient": {
+        "desc": "ambient, atmospheric, textural, spacious, meditative",
+        "bpm_range": (50, 70),
+        "instrument_weight": "very light",
+        "dynamics": "minimal dynamics, static texture",
+        "note_density": "sparse, long sustained notes",
+    },
+    "chill": {
+        "desc": "relaxed, laid-back, groovy, warm, comfortable",
+        "bpm_range": (70, 90),
+        "instrument_weight": "light",
+        "dynamics": "gentle movement, no sudden changes",
+        "note_density": "moderate, flowing patterns",
+    },
+    "upbeat": {
+        "desc": "energetic, bright, driving, optimistic, forward-moving",
+        "bpm_range": (90, 120),
+        "instrument_weight": "medium",
+        "dynamics": "clear build and release, engaging",
+        "note_density": "active but not busy",
+    },
+    "intense": {
+        "desc": "driving, powerful, dramatic, high-energy, cinematic",
+        "bpm_range": (120, 150),
+        "instrument_weight": "heavy",
+        "dynamics": "strong progression, impactful moments",
+        "note_density": "dense, driving rhythm",
+    },
+}
+
+INSTRUMENT_CATEGORIES = {
+    "electronic": ["synth pads", "sub bass", "electronic drums", "arpeggiated synth", "ambient textures"],
+    "acoustic": ["acoustic guitar", "piano", "soft percussion", "bass guitar", "strings"],
+    "cinematic": ["orchestral strings", "brass swells", "timpani", "ambient pads", "choral textures"],
+    "lofi": ["rhodes piano", "vinyl crackle", "boom bap drums", "warm bass", "guitar samples"],
+    "ambient": ["drone pads", "field recordings", "granular textures", "wind chimes", "reverb-drenched piano"],
+    "hip-hop": ["808 bass", "trap hi-hats", "soul samples", "snap percussion", "warm synth"],
+    "retro": ["analog synth leads", "TR-808 drums", "palm mute bass", "FM bell tones", "tape delay"],
+    "indie": ["jangle guitar", "live drums", "bass lines", "organ", "percussion shakers"],
+    "corporate": ["bright guitar plucks", "piano motifs", "light percussion", "warm bass", "string ostinato"],
+    "hybrid": ["synth bass", "live strings", "electronic drums", "ambient pads", "piano"],
+}
+
+
+def build_bgm_caption(
+    vibe: str,
+    energy: str = "chill",
+    instruments: list | None = None,
+    duration: int = 120,
+    loopable: bool = True,
+) -> str:
+    """Build an ACE-Step caption specifically for YouTube background music.
+
+    Key differences from regular song captions:
+    - NO vocals (instrumental only)
+    - Loop-friendly structure (no dramatic endings)
+    - Sits under voiceover (not competing for attention)
+    - Consistent energy throughout
+
+    Args:
+        vibe: Freeform description of the video mood/theme.
+        energy: One of "ambient", "chill", "upbeat", "intense".
+        instruments: List of specific instruments to feature.
+        duration: Desired length in seconds.
+        loopable: Whether the track should loop seamlessly.
+    """
+    energy_cfg = ENERGY_LEVELS.get(energy, ENERGY_LEVELS["chill"])
+
+    # Build instrument list
+    if instruments:
+        featured_instruments = instruments
+    else:
+        # Auto-select based on vibe keywords
+        featured_instruments = _auto_select_instruments(vibe)
+
+    instrument_str = ", ".join(featured_instruments)
+
+    # BPM from energy range
+    low, high = energy_cfg["bpm_range"]
+    mid_bpm = (low + high) // 2
+
+    # Build the caption — structured for ACE-Step
+    parts = []
+
+    # 1. Core vibe description (primary driver)
+    parts.append(vibe)
+
+    # 2. Instrumentation — featured instruments first
+    parts.append(f"featuring {instrument_str}")
+
+    # 3. Energy & mood
+    parts.append(energy_cfg["desc"])
+
+    # 4. Arrangement notes for BGM
+    parts.append(energy_cfg["dynamics"])
+
+    # 5. Loop-friendly instruction
+    if loopable:
+        parts.append("seamless loop structure, no dramatic ending, consistent energy throughout")
+
+    # 6. Voiceover-friendly
+    parts.append("instrumental only, no vocals, music sits behind spoken narration")
+
+    # 7. BPM
+    parts.append(f"{mid_bpm} BPM")
+
+    return ". ".join(parts)
+
+
+def _auto_select_instruments(vibe: str) -> list[str]:
+    """Auto-select instrument category based on vibe keywords."""
+    vibe_lower = vibe.lower()
+
+    if any(w in vibe_lower for w in ["tech", "review", "unboxing", "gadget", "phone", "laptop", "computer"]):
+        return INSTRUMENT_CATEGORIES["corporate"]
+    if any(w in vibe_lower for w in ["vlog", "daily", "life", "travel", "adventure", "day in my"]):
+        return INSTRUMENT_CATEGORIES["indie"]
+    if any(w in vibe_lower for w in ["tutorial", "how to", "learn", "education", "teach"]):
+        return INSTRUMENT_CATEGORIES["lofi"]
+    if any(w in vibe_lower for w in ["motivational", "inspiring", "success", "hustle", "grind"]):
+        return INSTRUMENT_CATEGORIES["cinematic"]
+    if any(w in vibe_lower for w in ["gaming", "esports", "stream", "play"]):
+        return INSTRUMENT_CATEGORIES["retro"]
+    if any(w in vibe_lower for w in ["meditation", "relax", "calm", "sleep", "mindfulness"]):
+        return INSTRUMENT_CATEGORIES["ambient"]
+    if any(w in vibe_lower for w in ["music", "concert", "performance", "band"]):
+        return INSTRUMENT_CATEGORIES["hybrid"]
+
+    # Default: safe corporate/tech
+    return INSTRUMENT_CATEGORIES["corporate"]
