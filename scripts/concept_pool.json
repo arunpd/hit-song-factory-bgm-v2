@@ -1,11 +1,11 @@
 {
-  "version": 2,
-  "last_used_index": 0,
+  "version": 3,
+  "last_used_index": 7,
   "bollywood": [
     {
       "concept": "A romantic Bollywood song about a couple meeting at a train station during sunset, with melancholic yet hopeful melodies and poetic Hindi lyrics",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "romantic,emotional",
       "bpm": 90,
       "duration": 240
@@ -13,7 +13,7 @@
     {
       "concept": "A high-energy Bollywood dance number about celebrating life in Mumbai streets, with dhol beats, neon lights, and a catchy hook line",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "energetic,celebratory",
       "bpm": 130,
       "duration": 210
@@ -21,7 +21,7 @@
     {
       "concept": "A soulful Bollywood song about a father's silent sacrifices for his child's future, with harmonium and strings, evoking tears and warmth",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_male",
+      "voice": "male",
       "mood": "emotional,nostalgic",
       "bpm": 75,
       "duration": 240
@@ -29,7 +29,7 @@
     {
       "concept": "A peppy Bollywood song about falling in love during Diwali celebrations, with fireworks, rangoli colors, and a playful male-female duet",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "joyful,romantic",
       "bpm": 120,
       "duration": 210
@@ -37,7 +37,7 @@
     {
       "concept": "A Bollywood ballad about a long-distance lover writing letters, with flute and acoustic guitar, set in a small town of Punjab",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_female",
+      "voice": "female",
       "mood": "longing,romantic",
       "bpm": 80,
       "duration": 240
@@ -45,7 +45,7 @@
     {
       "concept": "A Bollywood item song about a dancer who commands the stage with fire, with heavy bass, tabla, and a powerful female voice",
       "genre": "bollywood_dance",
-      "voice": "bollywood_female",
+      "voice": "female",
       "mood": "energetic,sensual",
       "bpm": 135,
       "duration": 210
@@ -53,7 +53,7 @@
     {
       "concept": "A Bollywood song about childhood friends reuniting after 20 years in their old neighborhood, with nostalgia, laughter, and bittersweet memories",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "nostalgic,heartfelt",
       "bpm": 85,
       "duration": 240
@@ -61,7 +61,7 @@
     {
       "concept": "A Bollywood romantic song about monsoon rains in Delhi, with rain sounds, thunder, and a lover waiting under a chattravati",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_female",
+      "voice": "female",
       "mood": "romantic,dreamy",
       "bpm": 88,
       "duration": 240
@@ -69,7 +69,7 @@
     {
       "concept": "A Bollywood song about a young man's dream of becoming a playback singer, with struggle, hope, and the sound of his first guitar",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_male",
+      "voice": "male",
       "mood": "inspiring,emotional",
       "bpm": 95,
       "duration": 240
@@ -77,7 +77,7 @@
     {
       "concept": "A Bollywood dance number about a wedding sangeet night, with dhol, bhangra beats, and everyone dancing together in colorful outfits",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "celebratory,energetic",
       "bpm": 140,
       "duration": 210
@@ -85,7 +85,7 @@
     {
       "concept": "A Bollywood song about a mother praying for her daughter's safety on her wedding night, with tanpura, sarangi, and tears in her voice",
       "genre": "bollywood_devotional",
-      "voice": "bollywood_female",
+      "voice": "female",
       "mood": "emotional,devotional",
       "bpm": 70,
       "duration": 240
@@ -93,7 +93,7 @@
     {
       "concept": "A Bollywood song about a taxi driver in Kolkata who hears love stories from every passenger, with harmonium and city ambience",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_male",
+      "voice": "male",
       "mood": "storytelling,warm",
       "bpm": 82,
       "duration": 240
@@ -101,7 +101,7 @@
     {
       "concept": "A Bollywood song about two strangers who fall in love on a train journey from Delhi to Goa, with window seat views and shared headphones",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "romantic,adventurous",
       "bpm": 92,
       "duration": 240
@@ -109,7 +109,7 @@
     {
       "concept": "A Bollywood song about a street musician in Varanasi who plays his sarangi at sunrise and dreams of one big concert",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_male",
+      "voice": "male",
       "mood": "hopeful,poetic",
       "bpm": 78,
       "duration": 240
@@ -117,17 +117,81 @@
     {
       "concept": "A Bollywood song about a girl who dances in her room every night, dreaming of Bollywood stardom, with a mix of classical and modern beats",
       "genre": "bollywood_dance",
-      "voice": "bollywood_female",
+      "voice": "female",
       "mood": "dreamy,energetic",
       "bpm": 125,
       "duration": 210
+    },
+    {
+      "concept": "A Qawwali-inspired Bollywood track about spiritual longing and devotion to a beloved, with tabla, harmonium, and soaring vocals",
+      "genre": "bollywood_qawwali",
+      "voice": "male",
+      "mood": "spiritual,devotional",
+      "bpm": 85,
+      "duration": 240
+    },
+    {
+      "concept": "A retro 70s Bollywood disco number about dancing under the stars in Goa, with funk guitars, brass sections, and a groovy bassline",
+      "genre": "bollywood_disco",
+      "voice": "duet",
+      "mood": "groovy,retro",
+      "bpm": 120,
+      "duration": 210
+    },
+    {
+      "concept": "A melancholic Bollywood ballad about a soldier stationed at the border missing his family, with acoustic guitar and lone flute",
+      "genre": "bollywood_ballad",
+      "voice": "male",
+      "mood": "melancholic,patriotic",
+      "bpm": 70,
+      "duration": 240
+    },
+    {
+      "concept": "An upbeat Bollywood track about a girl in Bangalore chasing her startup dreams, with electronic beats and urban Hindi rap verses",
+      "genre": "bollywood_pop",
+      "voice": "female",
+      "mood": "energetic,aspirational",
+      "bpm": 128,
+      "duration": 200
+    },
+    {
+      "concept": "A Sufi-rock fusion Bollywood song about breaking free from societal expectations, with electric guitar, dholak, and powerful vocals",
+      "genre": "bollywood_fusion",
+      "voice": "male",
+      "mood": "rebellious,energetic",
+      "bpm": 110,
+      "duration": 220
+    },
+    {
+      "concept": "A romantic Bollywood song about a couple reconnecting through old letters during the pandemic lockdown, with piano and strings",
+      "genre": "bollywood_romantic",
+      "voice": "duet",
+      "mood": "romantic,nostalgic",
+      "bpm": 80,
+      "duration": 230
+    },
+    {
+      "concept": "A high-energy Bollywood workout track with Punjabi dhol beats, trap hi-hats, and motivational Hindi lyrics about pushing limits",
+      "genre": "bollywood_dance",
+      "voice": "male",
+      "mood": "aggressive,energetic",
+      "bpm": 140,
+      "duration": 180
+    },
+    {
+      "concept": "A soulful Bollywood ghazal about unrequited love in old Delhi, with sitar, tabla, and a haunting vocal melody",
+      "genre": "bollywood_ghazal",
+      "voice": "male",
+      "mood": "melancholic,poetic",
+      "bpm": 65,
+      "duration": 250
     }
   ],
   "marathi": [
     {
       "concept": "A Marathi folk song about farmers in Vidarbha waiting for rain, with dholki, tasha, and the spirit of the Maratha countryside",
       "genre": "marathi_folk",
-      "voice": "marathi_male",
+      "voice": "male",
       "mood": "earthy,emotional",
       "bpm": 95,
       "duration": 240
@@ -135,7 +199,7 @@
     {
       "concept": "A Marathi song about Ganesh Chaturthi in Pune, with processions, modak, dhol-tasha, and the chant 'Ganpati Bappa Morya'",
       "genre": "marathi_devotional",
-      "voice": "marathi_chorus",
+      "voice": "duet",
       "mood": "devotional,celebratory",
       "bpm": 120,
       "duration": 210
@@ -143,7 +207,7 @@
     {
       "concept": "A Marathi romantic song about lovers meeting by the Koyna River at dusk, with flute, gentle tabla, and the whisper of the Western Ghats",
       "genre": "marathi_romantic",
-      "voice": "marathi_duet",
+      "voice": "duet",
       "mood": "romantic,serene",
       "bpm": 85,
       "duration": 240
@@ -151,7 +215,7 @@
     {
       "concept": "A Marathi song about a mother in a Konkan village cooking for her family, with the sounds of the sea, coconut groves, and a warm voice",
       "genre": "marathi_folk",
-      "voice": "marathi_female",
+      "voice": "female",
       "mood": "warm,nostalgic",
       "bpm": 80,
       "duration": 240
@@ -159,7 +223,7 @@
     {
       "concept": "A Marathi folk-fusion song about the bravery of Chhatrapati Shivaji Maharaj, with war drums, trumpets, and a powerful chorus",
       "genre": "marathi_epic",
-      "voice": "marathi_male",
+      "voice": "male",
       "mood": "powerful,inspiring",
       "bpm": 110,
       "duration": 210
@@ -167,7 +231,7 @@
     {
       "concept": "A Marathi song about a young woman from Nashik who dreams of studying in Mumbai, with her father's old guitar and the vineyards of Nashik",
       "genre": "marathi_pop",
-      "voice": "marathi_female",
+      "voice": "female",
       "mood": "hopeful,romantic",
       "bpm": 88,
       "duration": 240
@@ -175,7 +239,7 @@
     {
       "concept": "A Marathi song about the monsoon in Mahabaleshwar, with misty hills, strawberry fields, and lovers walking on stone bridges",
       "genre": "marathi_romantic",
-      "voice": "marathi_duet",
+      "voice": "duet",
       "mood": "romantic,dreamy",
       "bpm": 82,
       "duration": 240
@@ -183,7 +247,7 @@
     {
       "concept": "A Marathi song about a fisherman on the Alibaug coast at dawn, with waves, seagulls, and the hope of a good catch",
       "genre": "marathi_folk",
-      "voice": "marathi_male",
+      "voice": "male",
       "mood": "peaceful,earthy",
       "bpm": 75,
       "duration": 240
@@ -191,7 +255,7 @@
     {
       "concept": "A modern Marathi pop song about urban youth in Pune finding love in college campus, upbeat and youthful with guitar riffs",
       "genre": "marathi_pop",
-      "voice": "marathi_duet",
+      "voice": "duet",
       "mood": "youthful,romantic",
       "bpm": 110,
       "duration": 210
@@ -199,7 +263,7 @@
     {
       "concept": "A melancholic Marathi song about separation from a loved one in rural Maharashtra, with akhade (acoustic guitar) and lonely vocals",
       "genre": "marathi_sad",
-      "voice": "marathi_male",
+      "voice": "male",
       "mood": "sad,lonely",
       "bpm": 75,
       "duration": 240
@@ -207,7 +271,7 @@
     {
       "concept": "A Marathi dance number celebrating Navratri with garba-style beats and dandiya rhythms, energetic and colorful",
       "genre": "marathi_dance",
-      "voice": "marathi_duet",
+      "voice": "duet",
       "mood": "energetic,celebratory",
       "bpm": 130,
       "duration": 210
@@ -215,49 +279,105 @@
     {
       "concept": "A Marathi rap song about Mumbai's Marathi identity and pride, with modern trap beats and traditional tamasha samples",
       "genre": "marathi_hiphop",
-      "voice": "marathi_male",
+      "voice": "male",
       "mood": "rebellious,energetic",
       "bpm": 95,
       "duration": 210
+    },
+    {
+      "concept": "A Marathi devotional song about visiting thePandharpur temple, with dhol-tasha percussion and chorus of devotees",
+      "genre": "marathi_devotional",
+      "voice": "male",
+      "mood": "devotional,energetic",
+      "bpm": 100,
+      "duration": 220
+    },
+    {
+      "concept": "A Marathi hip-hop track about a kid from Nagpur rising through struggles, with hard 808s and aggressive Marathi rap",
+      "genre": "marathi_hiphop",
+      "voice": "male",
+      "mood": "aggressive,inspirational",
+      "bpm": 95,
+      "duration": 200
+    },
+    {
+      "concept": "A Marathi folk song about the Konkan coast during monsoon, with coconut groves, fishing boats, and gentle waves",
+      "genre": "marathi_folk",
+      "voice": "female",
+      "mood": "peaceful,romantic",
+      "bpm": 85,
+      "duration": 230
+    },
+    {
+      "concept": "A Marathi comedy song about a rural uncle trying to learn video calls from his grandkids, with playful dhol and accordion",
+      "genre": "marathi_comedy",
+      "voice": "male",
+      "mood": "comedic,light",
+      "bpm": 110,
+      "duration": 180
+    },
+    {
+      "concept": "A Marathi rock anthem about the revolution of Jyotirao Phule, with electric guitar, drums, and powerful group vocals",
+      "genre": "marathi_rock",
+      "voice": "male",
+      "mood": "powerful,rebellious",
+      "bpm": 130,
+      "duration": 240
+    },
+    {
+      "concept": "A modern Marathi lo-fi song about late-night studying in a Pune hostel, with rain sounds, soft beats, and whispered vocals",
+      "genre": "marathi_lofi",
+      "voice": "female",
+      "mood": "chill,nostalgic",
+      "bpm": 75,
+      "duration": 200
+    },
+    {
+      "concept": "A Marathi wedding song about a bridesmaid dancing at a Nashik wedding, with shehnai, dholki, and celebratory energy",
+      "genre": "marathi_dance",
+      "voice": "female",
+      "mood": "celebratory,joyful",
+      "bpm": 125,
+      "duration": 200
     }
   ],
   "remix": [
     {
-      "concept": "A remix of classic Bollywood romantic melodies — take the essence of 70s Kishore Kumar songs and blend with modern trap beats, 808 bass, and electronic drops",
+      "concept": "A remix of classic Bollywood romantic melodies \u2014 take the essence of 70s Kishore Kumar songs and blend with modern trap beats, 808 bass, and electronic drops",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "nostalgic,energetic",
       "bpm": 128,
       "duration": 210
     },
     {
-      "concept": "A remix that merges old Hindi filmi beats with modern EDM — think Lata Mangeshkar-style melodies over a festival bass drop, with sitar samples and synth leads",
+      "concept": "A remix that merges old Hindi filmi beats with modern EDM \u2014 think Lata Mangeshkar-style melodies over a festival bass drop, with sitar samples and synth leads",
       "genre": "bollywood_dance",
-      "voice": "bollywood_female",
+      "voice": "female",
       "mood": "energetic,ethereal",
       "bpm": 128,
       "duration": 210
     },
     {
-      "concept": "A remix of 80s Bollywood disco with modern house music — keep the original tabla rhythms but add deep house kicks, piano chords, and a euphoric build-up",
+      "concept": "A remix of 80s Bollywood disco with modern house music \u2014 keep the original tabla rhythms but add deep house kicks, piano chords, and a euphoric build-up",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "euphoric,nostalgic",
       "bpm": 124,
       "duration": 210
     },
     {
-      "concept": "A remix that fuses Mohammed Rafi's classic melodies with future bass — soft vocal samples, lush pads, and a melodic drop that bridges generations",
+      "concept": "A remix that fuses Mohammed Rafi's classic melodies with future bass \u2014 soft vocal samples, lush pads, and a melodic drop that bridges generations",
       "genre": "bollywood_romantic",
-      "voice": "bollywood_male",
+      "voice": "male",
       "mood": "nostalgic,atmospheric",
       "bpm": 110,
       "duration": 240
     },
     {
-      "concept": "A remix of old Hindi filmi qawwali with modern hip-hop — keep the call-and-response structure but add heavy 808s, trap hi-hats, and a rap verse",
+      "concept": "A remix of old Hindi filmi qawwali with modern hip-hop \u2014 keep the call-and-response structure but add heavy 808s, trap hi-hats, and a rap verse",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "aggressive,traditional",
       "bpm": 140,
       "duration": 210
@@ -265,26 +385,82 @@
     {
       "concept": "A remix that takes the melody of a classic Lata-Kishore duet and reimagines it as a lo-fi chill track with vinyl crackle, soft piano, and mellow beats",
       "genre": "lo_fi_chill",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "relaxed,nostalgic",
       "bpm": 80,
       "duration": 180
     },
     {
-      "concept": "A remix of 90s Bollywood romantic ballads with modern synthwave — neon-lit synthesizers, gated reverb drums, and retro-futuristic production",
+      "concept": "A remix of 90s Bollywood romantic ballads with modern synthwave \u2014 neon-lit synthesizers, gated reverb drums, and retro-futuristic production",
       "genre": "bollywood_dance",
-      "voice": "bollywood_duet",
+      "voice": "duet",
       "mood": "retro,energetic",
       "bpm": 118,
       "duration": 210
     },
     {
-      "concept": "A remix blending old Kishore Kumar playback with modern drill beats — dark bass, skittering hi-hats, and the iconic voice reimagined",
+      "concept": "A remix blending old Kishore Kumar playback with modern drill beats \u2014 dark bass, skittering hi-hats, and the iconic voice reimagined",
       "genre": "bollywood_dance",
-      "voice": "bollywood_male",
+      "voice": "male",
       "mood": "dark,energetic",
       "bpm": 140,
       "duration": 210
+    },
+    {
+      "concept": "A remix that transforms a classic Amitabh Bachchan dialogue into a drill beat \u2014 deep 808s, dark melodies, and cinematic bass",
+      "genre": "remix_drill",
+      "voice": "instrumental",
+      "mood": "dark,intense",
+      "bpm": 140,
+      "duration": 190
+    },
+    {
+      "concept": "A remix blending old Lata Mangeshkar vocals with ambient electronic music \u2014 ethereal pads, soft arpeggios, and nostalgic piano",
+      "genre": "remix_ambient",
+      "voice": "female",
+      "mood": "ethereal,calm",
+      "bpm": 90,
+      "duration": 260
+    },
+    {
+      "concept": "A remix of a vintage Kishore Kumar flirtatious song with modern trap beats \u2014 heavy bass, skittering hi-hats, and melodic hooks",
+      "genre": "remix_trap",
+      "voice": "male",
+      "mood": "playful,modern",
+      "bpm": 135,
+      "duration": 180
+    },
+    {
+      "concept": "A remix that samples a classic Mohammed Rafi qawwali into a progressive house track \u2014 building drops, euphoric synth leads, and tabla breaks",
+      "genre": "remix_hous",
+      "voice": "male",
+      "mood": "euphoric,energetic",
+      "bpm": 128,
+      "duration": 240
+    },
+    {
+      "concept": "A remix of an old Hindi filmi lullaby into a chillwave dream \u2014 reverb-drenched vocals, warm synths, and slow drifting beats",
+      "genre": "remix_chillwave",
+      "voice": "female",
+      "mood": "dreamy,relaxing",
+      "bpm": 85,
+      "duration": 250
+    },
+    {
+      "concept": "A remix that takes a classic Asha Bhosle item number and turns it into a Latin reggaeton track \u2014 dembow rhythm, brass hits, and spicy vocals",
+      "genre": "remix_reggaeton",
+      "voice": "female",
+      "mood": "spicy,fun",
+      "bpm": 95,
+      "duration": 200
+    },
+    {
+      "concept": "A remix of an old Hindi filmi melody into a cinematic orchestral piece \u2014 full string section, choir, timpani, and dramatic builds",
+      "genre": "remix_orchestral",
+      "voice": "instrumental",
+      "mood": "epic,dramatic",
+      "bpm": 100,
+      "duration": 280
     }
   ]
 }

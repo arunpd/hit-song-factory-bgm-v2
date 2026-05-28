@@ -71,14 +71,15 @@ def should_skip(concept_text):
     """Check if this concept was recently generated (last 50 entries)."""
     history = load_json(HISTORY_FILE)
     recent = history.get("generated_songs", [])[-50:]
-    concept_key = concept_text[:60].strip().lower()
+    concept_key = concept_text[:80].strip().lower()
     for song in recent:
-        existing = song.get("concept", "")[:60].strip().lower()
+        existing = song.get("concept", "")[:80].strip().lower()
         if concept_key == existing:
             return True
-        # Also check if concepts share key phrases (3+ common words)
+        # Only skip if concepts share key phrases (8+ common words)
+        # Avoid skipping due to shared prefix words like "a", "about", "song", etc.
         common = set(concept_key.split()) & set(existing.split())
-        if len(common) >= 5:
+        if len(common) >= 8:
             return True
     return False
 
