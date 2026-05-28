@@ -67,7 +67,7 @@ export function Library({ onRefresh }: { onRefresh?: () => void }) {
                 <div>
                   <h3 className="font-semibold text-sm">{r.title}</h3>
                   <p className="text-xs text-zinc-400 mt-0.5">
-                    {r.genre.replace(/_/g, " ")} \u00B7 {r.bpm} BPM
+                    {(r.concept || r.voice?.replace(/_/g, " ") || "Unknown")} · {r.bpm} BPM
                   </p>
                 </div>
                 <button

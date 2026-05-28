@@ -12,14 +12,10 @@ export interface Genre {
 }
 
 export interface Voice {
-  name: string;
+  id: string;
   display_name: string;
   description: string;
-  gender: string;
-  language: string;
-  style: string;
-  lora_path: string | null;
-  is_custom: boolean;
+  gender: string;  // male, female, neutral
 }
 
 export interface SongJob {
@@ -34,14 +30,13 @@ export interface SongJob {
     audio_file: string;
     youtube_file: string | null;
     lyrics_file: string | null;
-    genre: string;
     voice: string;
     bpm: number;
     key: string;
     duration: number;
-    language: string;
     format: string;
     job_dir: string;
+    concept?: string;
   } | null;
   request?: Record<string, unknown>;
 }
@@ -66,22 +61,19 @@ async function apiFetch(path: string, options?: RequestInit) {
   return res.json();
 }
 
+export async function fetchVoices(): Promise<Voice[]> {
+  const data = await apiFetch("/voices");
+  return data.voices;
+}
+
 export async function fetchGenres(): Promise<Genre[]> {
   const data = await apiFetch("/genres");
   return data.genres;
 }
 
-export async function fetchVoices(style?: string): Promise<Voice[]> {
-  const params = style ? `?style=${style}` : "";
-  const data = await apiFetch(`/voices${params}`);
-  return data.voices;
-}
-
 export async function previewLyrics(payload: {
   concept: string;
-  genre: string;
   mood?: string;
-  language?: string;
   custom_instructions?: string;
 }): Promise<LyricsResult> {
   const data = await apiFetch("/lyrics/preview", {
@@ -108,22 +100,66 @@ export async function deleteJob(jobId: string): Promise<void> {
   await apiFetch(`/jobs/${jobId}`, { method: "DELETE" });
 }
 
+export async function deleteFailedJobs(): Promise<{ deleted_count: number; job_ids: string[] }> {
+  return apiFetch("/jobs/bulk", { method: "DELETE" });
+}
+
 export function getDownloadUrl(jobId: string, filename: string): string {
   return `${API_BASE}/api/download/${jobId}/${filename}`;
 }
 
-export async function remixSong(formData: FormData): Promise<{ job_id: string }> {
-  const res = await fetch(`${API_BASE}/api/remix`, { method: "POST", body: formData });
-  if (!res.ok) { const err = await res.json().catch(() => ({ detail: res.statusText })); throw new Error(err.detail || "Remix failed"); }
-  return res.json();
+export async function checkHealth(): Promise<{ status: string; acestep_connected: boolean }> {
+  return apiFetch("/health");
+}
+
+export interface VideoJob {
+  job_id: string;
+  status: string;
+  progress: string;
+  created_at: string;
+  completed_at: string | null;
+  error: string | null;
+  result: {
+    title: string;
+    videos: Record<string, string>;
+    source_job: string;
+    palette: string;
+  } | null;
+}
+
+export async function generateLyricalVideo(payload: {
+  job_id: string;
+  palette?: string;
+  title?: string;
+  artist?: string;
+  custom_lyrics?: string;
+}): Promise<{ job_id: string }> {
+  return apiFetch("/generate-lyrical-video", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function voiceCloneSong(formData: FormData): Promise<{ job_id: string }> {
-  const res = await fetch(`${API_BASE}/api/voice-clone`, { method: "POST", body: formData });
-  if (!res.ok) { const err = await res.json().catch(() => ({ detail: res.statusText })); throw new Error(err.detail || "Voice clone failed"); }
+  const res = await fetch(`${API_BASE}/api/voice-clone`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "Voice clone failed");
+  }
   return res.json();
 }
 
-export async function checkHealth(): Promise<{ status: string; acestep_connected: boolean }> {
-  return apiFetch("/health");
+export async function remixSong(formData: FormData): Promise<{ job_id: string }> {
+  const res = await fetch(`${API_BASE}/api/remix`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "Remix failed");
+  }
+  return res.json();
 }

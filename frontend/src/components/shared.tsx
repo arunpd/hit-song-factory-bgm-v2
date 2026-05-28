@@ -84,6 +84,17 @@ const palettes = [
   ["#0a0014", "#ff2e88", "#ffd84d"],
 ];
 
+const videoPalettes = [
+  { name: "neon", label: "Neon", colors: ["#ff2e88", "#d4ff00", "#0a0014"] },
+  { name: "ocean", label: "Ocean", colors: ["#00d9ff", "#ff6b1a", "#0a0014"] },
+  { name: "sunset", label: "Sunset", colors: ["#7c3aed", "#ffd84d", "#fff7ed"] },
+  { name: "cyber", label: "Cyber", colors: ["#d4ff00", "#2b3fff", "#0a0014"] },
+  { name: "ember", label: "Ember", colors: ["#ff6b1a", "#00d9ff", "#fef3c7"] },
+  { name: "gold", label: "Gold", colors: ["#ffd84d", "#ff2e88", "#0a0014"] },
+  { name: "vapor", label: "Vapor", colors: ["#2b3fff", "#d4ff00", "#fff7ed"] },
+  { name: "dark", label: "Dark", colors: ["#0a0014", "#ff2e88", "#ffd84d"] },
+];
+
 export function CoverArt({ seed = 1, size = 120, title = "" }: { seed?: number; size?: number; title?: string }) {
   const p = palettes[seed % palettes.length];
   const variant = seed % 6;
@@ -189,8 +200,8 @@ export function Sticker({ children, bg = "var(--acid)", rotate = -4, style = {} 
   );
 }
 
-export function SongRow({ seed, title, artist, genre, duration, plays, onPlay, compact = false }: {
-  seed: number; title: string; artist: string; genre: string; duration: string; plays: string;
+export function SongRow({ seed, title, artist, duration, plays, onPlay, mood, compact = false }: {
+  seed: number; title: string; artist: string; duration: string; plays: string; mood?: string;
   onPlay: () => void; compact?: boolean;
 }) {
   return (
@@ -211,7 +222,7 @@ export function SongRow({ seed, title, artist, genre, duration, plays, onPlay, c
         <div style={{ fontFamily: "var(--f-display)", fontSize: 16, fontWeight: 800, textTransform: "uppercase" as const, letterSpacing: "-0.01em" }}>{title}</div>
         <div style={{ fontFamily: "var(--f-mono)", fontSize: 11, opacity: 0.6 }}>@{artist}</div>
       </div>
-      {!compact && <span className="tag">{genre}</span>}
+      {!compact && mood && <span className="tag">{mood}</span>}
       {!compact && <span style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.7 }}>{plays}</span>}
       {!compact && <span style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.7 }}>{duration}</span>}
       <button onClick={onPlay} style={{
@@ -278,6 +289,7 @@ export function PlayerBar({ playing = true, track, onToggle }: {
 export function ProgressPage({ jobId, onBack }: { jobId: string; onBack: () => void }) {
   const [job, setJob] = React.useState<any>(null);
   const [error, setError] = React.useState<string | null>(null);
+  const [showPalette, setShowPalette] = React.useState(false);
 
   React.useEffect(() => {
     const poll = async () => {
@@ -367,7 +379,7 @@ export function ProgressPage({ jobId, onBack }: { jobId: string; onBack: () => v
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
                   <CoverArt seed={jobId.charCodeAt(0)} size={80} title={job.result.title} />
                   <div style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.7 }}>
-                    {job.result.genre?.replace(/_/g, " ")} {job.result.bpm} BPM {job.result.key} {Math.floor(job.result.duration / 60)}:{(job.result.duration % 60).toString().padStart(2, "0")}
+                    {job.result.voice?.toUpperCase() || "ORIGINAL"} {job.result.bpm} BPM {job.result.key} {Math.floor(job.result.duration / 60)}:{(job.result.duration % 60).toString().padStart(2, "0")}
                   </div>
                 </div>
                 <audio controls src={getDownloadUrl(jobId, `final.${job.result.format}`)} style={{ width: "100%" }} />
@@ -415,15 +427,29 @@ export function ProgressPage({ jobId, onBack }: { jobId: string; onBack: () => v
             <div style={{ display: "flex", gap: 12 }}>
               {isComplete && job.result && (
                 <>
+                  <button className="btn hot" onClick={() => setShowPalette(true)} style={{ position: "relative" }}>
+                    🎬 Generate Lyrical Video
+                  </button>
                   <a href={getDownloadUrl(jobId, `final.${job.result.format}`)} download className="btn primary">DOWNLOAD</a>
                   {job.result.youtube_file && (
-                    <a href={getDownloadUrl(jobId, "youtube.mp4")} download className="btn hot">YOUTUBE MP4</a>
+                    <a href={getDownloadUrl(jobId, "youtube.mp4")} download className="btn">YOUTUBE MP4</a>
                   )}
                 </>
               )}
             </div>
           </div>
         </div>
+
+        {showPalette && job.result && (
+          <PaletteSelector
+            onSelect={(palette) => {
+              setShowPalette(false);
+              onBack();
+              window.dispatchEvent(new CustomEvent("generate-video", { detail: { jobId, palette } }));
+            }}
+            onCancel={() => setShowPalette(false)}
+          />
+        )}
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div className="card" style={{ padding: 20, background: "var(--acid)" }}>
@@ -442,5 +468,267 @@ export function ProgressPage({ jobId, onBack }: { jobId: string; onBack: () => v
         </div>
       </div>
     </>
+  );
+}
+
+// ── Palette Selector Modal ──────────────────────────────────────
+
+export function PaletteSelector({ onSelect, onCancel }: { onSelect: (name: string) => void; onCancel: () => void }) {
+  return (
+    <div style={{
+      position: "fixed", inset: 0, zIndex: 200,
+      background: "rgba(10,0,20,0.85)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      animation: "fadeIn 0.2s ease-out",
+    }} onClick={onCancel}>
+      <div style={{
+        background: "var(--paper)", border: "var(--b-thick)", borderRadius: "var(--r-lg)",
+        padding: 32, maxWidth: 560, width: "90%", boxShadow: "var(--shadow-lg)",
+        animation: "slideUp 0.25s ease-out",
+      }} onClick={e => e.stopPropagation()}>
+        <div style={{ fontFamily: "var(--f-display)", fontSize: 24, fontWeight: 900, marginBottom: 4, textTransform: "uppercase" }}>
+          Choose a Visual Style
+        </div>
+        <div style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.6, marginBottom: 24 }}>
+          Each palette changes the lyrics video color scheme
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
+          {videoPalettes.map((p) => (
+            <button
+              key={p.name}
+              onClick={() => onSelect(p.name)}
+              style={{
+                height: 80, borderRadius: 10, border: "3px solid var(--ink)",
+                background: `linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]}, ${p.colors[2]})`,
+                cursor: "pointer", position: "relative", overflow: "hidden",
+                boxShadow: "var(--shadow-sm)", transition: "transform 0.12s",
+              }}
+              onMouseEnter={e => e.currentTarget.style.transform = "scale(1.08)"}
+              onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+            >
+              <div style={{
+                position: "absolute", bottom: 0, left: 0, right: 0,
+                background: "rgba(0,0,0,0.6)", padding: "2px 0",
+                fontFamily: "var(--f-mono)", fontSize: 9, fontWeight: 700,
+                color: "#fff", textAlign: "center", letterSpacing: "0.1em",
+                textTransform: "uppercase",
+              }}>{p.label}</div>
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={onCancel}
+          style={{
+            marginTop: 20, width: "100%", padding: "10px 0",
+            background: "transparent", border: "2px solid var(--ink)", borderRadius: 8,
+            fontFamily: "var(--f-display)", fontSize: 14, fontWeight: 800,
+            cursor: "pointer", textTransform: "uppercase", letterSpacing: "0.05em",
+          }}
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── Video Generation Progress Page ──────────────────────────────
+
+export function VideoProgressPage({ jobId, onBack }: { jobId: string; onBack: () => void }) {
+  const [job, setJob] = React.useState<any>(null);
+  const [error, setError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    const poll = async () => {
+      try {
+        const { fetchJob } = await import("@/lib/api");
+        const result = await fetchJob(jobId);
+        setJob(result);
+        if (result.status === "completed" || result.status === "failed") return true;
+      } catch (e) { setError(e instanceof Error ? e.message : "Failed"); return true; }
+      return false;
+    };
+    poll();
+    const interval = setInterval(async () => { if (await poll()) clearInterval(interval); }, 3000);
+    return () => clearInterval(interval);
+  }, [jobId]);
+
+  if (error) return (
+    <section style={{ maxWidth: 800, margin: "0 auto", padding: 48, textAlign: "center" }}>
+      <p style={{ color: "var(--hot)", marginBottom: 16 }}>{error}</p>
+      <button className="btn" onClick={onBack}>Go Back</button>
+    </section>
+  );
+
+  if (!job) return (
+    <section style={{ maxWidth: 800, margin: "0 auto", padding: 48, textAlign: "center" }}>
+      <LiveWaveform height={60} bars={32} color="var(--acid)" />
+      <p style={{ fontFamily: "var(--f-mono)", fontSize: 14, marginTop: 16, opacity: 0.6 }}>Loading...</p>
+    </section>
+  );
+
+  const isComplete = job.status === "completed";
+  const isFailed = job.status === "failed";
+
+  const videoSteps = [
+    { label: "Parsing lyrics", key: "queued" },
+    { label: "Generating animated visuals", key: "generating_video" },
+    { label: "Rendering 16:9 video", key: "rendering_landscape" },
+    { label: "Rendering 9:16 video", key: "rendering_portrait" },
+    { label: "Finalizing", key: "finalizing" },
+  ];
+  const statusIdx = videoSteps.findIndex(s => s.key === job.status);
+
+  return (
+    <>
+      <TopBar
+        subtitle={isFailed ? "Failed" : isComplete ? "Complete" : "Generating"}
+        title={isComplete ? "VIDEO READY!" : isFailed ? "VIDEO GENERATION FAILED" : "VIDEO RENDERING"}
+      />
+      <div style={{ padding: 32, display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 24 }}>
+        <div>
+          <div style={{
+            background: "var(--ink)", color: "var(--paper)",
+            border: "var(--b-thick)", borderRadius: "var(--r-lg)",
+            padding: 36, boxShadow: "var(--shadow-lg)", position: "relative", overflow: "hidden",
+          }}>
+            {!isComplete && !isFailed && (
+              <div style={{ position: "absolute", top: 20, right: 20, display: "flex", gap: 6 }}>
+                <div style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--hot)", animation: "pulse-beat 1s infinite" }} />
+                <span style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", color: "var(--hot)" }}>REC</span>
+              </div>
+            )}
+            <Sticker bg="#2b3fff" rotate={-3} style={{ marginBottom: 16 }}>
+              {isComplete ? "🎬 DONE" : isFailed ? "FAILED" : "🎬 RENDERING"}
+            </Sticker>
+            <h2 className="display" style={{ fontSize: 42, margin: "0 0 10px", color: "var(--paper)", lineHeight: 0.9 }}>
+              LYRICAL VIDEO
+            </h2>
+            <div style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.6, marginBottom: 28 }}>
+              {job.progress}
+            </div>
+
+            {!isComplete && !isFailed && (
+              <>
+                <div style={{ margin: "20px 0 24px" }}>
+                  <LiveWaveform height={80} bars={40} color="var(--acid)" />
+                </div>
+                <div style={{ height: 8, background: "rgba(255,247,237,0.15)", borderRadius: 4, overflow: "hidden" }}>
+                  <div style={{
+                    width: `${Math.max(10, ((statusIdx + 1) / videoSteps.length) * 100)}%`, height: "100%",
+                    background: "linear-gradient(90deg, var(--hot), var(--acid))", transition: "width 0.5s",
+                  }} />
+                </div>
+              </>
+            )}
+
+            {isComplete && job.result && (
+              <div style={{ marginTop: 16 }}>
+                <div style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.7, marginBottom: 16 }}>
+                  {job.result.palette?.toUpperCase()} PALETTE
+                </div>
+                {job.result.videos?.landscape && (
+                  <div style={{ marginBottom: 16 }}>
+                    <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, opacity: 0.5, marginBottom: 6 }}>16:9 PREVIEW</div>
+                    <video controls src={getDownloadUrl(jobId, "lyrical_video_16x9.mp4")} style={{ width: "100%", borderRadius: 8 }} />
+                  </div>
+                )}
+                {job.result.videos?.portrait && (
+                  <div style={{ marginBottom: 16, maxWidth: 300, margin: "0 auto" }}>
+                    <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, opacity: 0.5, marginBottom: 6, textAlign: "center" }}>9:16 PREVIEW</div>
+                    <video controls src={getDownloadUrl(jobId, "lyrical_video_9x16.mp4")} style={{ width: "100%", borderRadius: 8 }} />
+                  </div>
+                )}
+                <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
+                  {job.result.videos?.landscape && (
+                    <a href={getDownloadUrl(jobId, "lyrical_video_16x9.mp4")} download className="btn primary" style={{ fontSize: 13, padding: "10px 20px" }}>
+                      Download 16:9
+                    </a>
+                  )}
+                  {job.result.videos?.portrait && (
+                    <a href={getDownloadUrl(jobId, "lyrical_video_9x16.mp4")} download className="btn hot" style={{ fontSize: 13, padding: "10px 20px" }}>
+                      Download 9:16
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {isFailed && (
+              <div style={{ marginTop: 16, padding: 16, background: "rgba(255,46,136,0.2)", border: "1px solid var(--hot)", borderRadius: "var(--r-md)", fontFamily: "var(--f-mono)", fontSize: 13 }}>
+                {job.error || "Unknown error occurred"}
+              </div>
+            )}
+
+            <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 10 }}>
+              {videoSteps.map((st, i) => {
+                const isActive = st.key === job.status;
+                const isDone = statusIdx > i || isComplete;
+                return (
+                  <div key={i} style={{
+                    display: "flex", alignItems: "center", gap: 12,
+                    padding: "8px 12px",
+                    background: isActive ? "rgba(212,255,0,0.1)" : "transparent",
+                    border: isActive ? "1px solid var(--acid)" : "1px solid transparent",
+                    borderRadius: 6,
+                  }}>
+                    <div style={{
+                      width: 22, height: 22, borderRadius: "50%",
+                      background: isDone ? "var(--acid)" : isActive ? "var(--hot)" : "rgba(255,247,237,0.2)",
+                      color: isActive ? "var(--paper)" : "var(--ink)",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      fontFamily: "var(--f-display)", fontSize: 12, fontWeight: 900,
+                      animation: isActive ? "spin 2s linear infinite" : "none",
+                    }}>{isDone ? "OK" : isActive ? ".." : ""}</div>
+                    <div style={{ flex: 1, fontFamily: "var(--f-display)", fontSize: 14, fontWeight: 700, textTransform: "uppercase" as const, opacity: (!isDone && !isActive) ? 0.4 : 1 }}>
+                      {st.label}
+                    </div>
+                    {isActive && <span style={{ fontFamily: "var(--f-mono)", fontSize: 10, color: "var(--acid)" }}>ACTIVE</span>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 12, marginTop: 20, justifyContent: "space-between" }}>
+            <button className="btn ghost" onClick={onBack}>BACK TO STUDIO</button>
+            <div style={{ display: "flex", gap: 12 }}>
+              {isComplete && job.result?.videos?.landscape && (
+                <a href={getDownloadUrl(jobId, "lyrical_video_16x9.mp4")} download className="btn hot">DOWNLOAD 16:9</a>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div className="card" style={{ padding: 20, background: "var(--acid)" }}>
+            <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", marginBottom: 6 }}>STATUS</div>
+            <div style={{ fontFamily: "var(--f-serif)", fontSize: 20, lineHeight: 1.3, fontStyle: "italic" }}>
+              {isComplete ? "Your lyrical video is ready to download." : isFailed ? "Something went wrong." : "The video is being rendered."}
+            </div>
+          </div>
+          <div className="card" style={{ padding: 20 }}>
+            <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, opacity: 0.6, letterSpacing: "0.15em", marginBottom: 12 }}>VIDEO INFO</div>
+            <div style={{ fontFamily: "var(--f-mono)", fontSize: 12, lineHeight: 1.8 }}>
+              <div>Format: <strong>MP4</strong></div>
+              <div>Resolutions: <strong>1920x1080, 1080x1920</strong></div>
+              <div>Codec: <strong>H.264</strong></div>
+              <div>Audio: <strong>AAC 192kbps</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── CSS Animations ──────────────────────────────────────────────
+
+export function VideoAnimations() {
+  return (
+    <style>{`
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    `}</style>
   );
 }

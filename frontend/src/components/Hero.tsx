@@ -23,8 +23,7 @@ export function Hero() {
           <span className="text-white/90">FACTORY</span>
         </h1>
         <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Generate commercial-grade songs with AI. Pick a genre, describe your vision,
-          choose a voice — get a studio-quality track in minutes.
+          Generate commercial-grade songs with AI. Describe your vision, choose a voice — get a studio-quality track in minutes.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {["Bollywood", "Hip-Hop", "Devotional", "Pop", "Country", "Bhangra", "Lo-Fi"].map((g) => (

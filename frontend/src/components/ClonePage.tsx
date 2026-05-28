@@ -1,20 +1,20 @@
+/**
+ * ClonePage — Upload a voice sample and generate a song in that voice.
+ * No genre presets — style is driven by the user's concept text.
+ */
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { TopBar, Sticker, ProgressPage } from "@/components/shared";
-import { fetchGenres, voiceCloneSong } from "@/lib/api";
+import { voiceCloneSong } from "@/lib/api";
 
 export function ClonePage() {
   const [file, setFile] = useState<File | null>(null);
-  const [genre, setGenre] = useState("bollywood_romantic");
   const [concept, setConcept] = useState("");
   const [bpm, setBpm] = useState(90);
   const [duration, setDuration] = useState(180);
-  const [genres, setGenres] = useState<any[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [jobId, setJobId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => { fetchGenres().then(setGenres).catch(() => {}); }, []);
 
   const handleSubmit = async () => {
     if (!file) { setError("Please upload a voice sample"); return; }
@@ -24,7 +24,6 @@ export function ClonePage() {
     try {
       const fd = new FormData();
       fd.append("audio", file);
-      fd.append("genre", genre);
       fd.append("concept", concept);
       fd.append("bpm", String(bpm));
       fd.append("duration", String(duration));
@@ -49,7 +48,7 @@ export function ClonePage() {
           </div>
           <h2 className="display" style={{ fontSize: 48, margin: "0 0 16px" }}>WHO DO YOU <span style={{ color: "var(--violet)" }}>WANT</span> TO SING?</h2>
           <p style={{ maxWidth: 600, fontSize: 15, opacity: 0.75, margin: "0 0 24px" }}>
-            Upload a voice sample (10-30 seconds). ACE-Step will generate a brand new song sung in that voice. No training needed.
+            Upload a voice sample (10-30 seconds). ACE-Step will generate a brand new song sung in that voice. Describe the song you want.
           </p>
 
           {/* Upload */}
@@ -77,20 +76,9 @@ export function ClonePage() {
 
           {error && <div style={{ padding: 12, background: "var(--hot)", color: "var(--paper)", border: "var(--b-thick)", borderRadius: "var(--r-md)", marginBottom: 16, fontFamily: "var(--f-mono)", fontSize: 13 }}>{error}</div>}
 
-          <h4 className="display" style={{ fontSize: 20, margin: "0 0 12px" }}>GENRE</h4>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
-            {genres.map((g: any) => (
-              <button key={g.name} onClick={() => { setGenre(g.name); setBpm(g.default_bpm); setDuration(g.default_duration); }}
-                className={`chip ${genre === g.name ? "on" : ""}`}
-                style={{ fontSize: 14, padding: "8px 14px" }}>
-                {g.display_name}
-              </button>
-            ))}
-          </div>
-
           <h4 className="display" style={{ fontSize: 20, margin: "0 0 12px" }}>WHAT SONG DO YOU WANT?</h4>
           <textarea className="textarea" value={concept} onChange={(e) => setConcept(e.target.value)}
-            rows={4} placeholder="A romantic Bollywood song about monsoon rain in Mumbai..." />
+            rows={4} placeholder="A romantic Bollywood song about monsoon rain in Mumbai, with heavy bass and a fast tempo..." />
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 24 }}>
             <div>
@@ -126,10 +114,6 @@ export function ClonePage() {
             <div style={{ marginBottom: 14 }}>
               <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", opacity: 0.6, marginBottom: 6 }}>REFERENCE</div>
               <div style={{ fontFamily: "var(--f-display)", fontSize: 16, fontWeight: 800 }}>{file ? file.name : "No file"}</div>
-            </div>
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", opacity: 0.6, marginBottom: 6 }}>TARGET GENRE</div>
-              <span className="tag violet">{genre.replace(/_/g, " ")}</span>
             </div>
             <div style={{ marginBottom: 14 }}>
               <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", opacity: 0.6, marginBottom: 6 }}>CONCEPT</div>

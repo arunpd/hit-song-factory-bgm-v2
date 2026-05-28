@@ -19,12 +19,130 @@ export default function HomePage() {
         {s.activeTab === "create" && s.step === "progress" && s.currentJobId && (
           <ProgressPage jobId={s.currentJobId} onBack={s.handleBack} />
         )}
+        {s.activeTab === "home" && <StudioDashboard s={s} />}
         {s.activeTab === "remix" && <RemixPage />}
         {s.activeTab === "clone" && <ClonePage />}
         {s.activeTab === "library" && <LibraryPage s={s} />}
         <PlayerBar />
       </div>
     </div>
+  );
+}
+
+// ============================================
+// HOME / STUDIO DASHBOARD
+// ============================================
+function StudioDashboard({ s }: { s: ReturnType<typeof useSongCreator> }) {
+  return (
+    <>
+      <TopBar
+        subtitle="◉ Studio · Dashboard"
+        title="THE STUDIO."
+        actions={<>
+          <button className="btn primary lg" onClick={() => s.setActiveTab("create")}>✦ NEW SONG</button>
+        </>}
+      />
+      <div style={{ padding: 32, maxWidth: 1000, margin: "0 auto" }}>
+        {/* Welcome hero */}
+        <div style={{
+          background: "var(--ink)", color: "var(--paper)",
+          border: "var(--b-thick)", borderRadius: "var(--r-lg)",
+          padding: "48px 40px", marginBottom: 32,
+          boxShadow: "var(--shadow-lg)", position: "relative", overflow: "hidden",
+        }}>
+          <div style={{ position: "absolute", top: 0, right: 0, width: 200, height: 200, opacity: 0.1 }}>
+            <Waveform width={200} height={200} seed={42} color="var(--acid)" accent="var(--hot)" bars={40} />
+          </div>
+          <Sticker bg="var(--acid)" rotate={-3} style={{ marginBottom: 20 }}>WELCOME BACK</Sticker>
+          <h2 className="display" style={{ fontSize: 48, margin: "0 0 12px", lineHeight: 0.9 }}>
+            MAKE YOUR NEXT HIT.
+          </h2>
+          <p style={{ fontFamily: "var(--f-body)", fontSize: 18, opacity: 0.8, maxWidth: 500, lineHeight: 1.6 }}>
+            Describe any song idea — a feeling, a scene, a story. Our AI will compose, arrange, and master it for you.
+          </p>
+          <button className="btn xl hot" style={{ marginTop: 24 }} onClick={() => s.setActiveTab("create")}>
+            ✦ START CREATING
+          </button>
+        </div>
+
+        {/* Quick actions */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginBottom: 32 }}>
+          {[
+            { icon: "✦", title: "New Song", desc: "AI-composed from your concept", color: "var(--acid)", tab: "create" },
+            { icon: "↻", title: "Remix", desc: "Transform existing audio", color: "var(--cyan)", tab: "remix" },
+            { icon: "🎙", title: "Voice Clone", desc: "Sing in any voice", color: "var(--violet)", tab: "clone" },
+          ].map((item, i) => (
+            <div key={i} className="card" style={{
+              padding: 24, cursor: "pointer",
+              background: item.color,
+              transform: `rotate(${(i - 1) * 1.5}deg)`,
+              transition: "transform 0.15s",
+            }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = `rotate(0deg) scale(1.03)`)}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = `rotate(${(i - 1) * 1.5}deg)`)}
+              onClick={() => s.setActiveTab(item.tab as any)}
+            >
+              <div style={{ fontSize: 32, marginBottom: 12 }}>{item.icon}</div>
+              <div style={{ fontFamily: "var(--f-display)", fontSize: 20, fontWeight: 900, textTransform: "uppercase" }}>{item.title}</div>
+              <div style={{ fontFamily: "var(--f-mono)", fontSize: 12, opacity: 0.7, marginTop: 4 }}>{item.desc}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Recent songs */}
+        {s.jobs.length > 0 && (
+          <div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+              <h3 className="display" style={{ fontSize: 24, margin: 0 }}>RECENT PROJECTS</h3>
+              <button className="btn sm ghost" onClick={() => s.setActiveTab("library")}>VIEW ALL →</button>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
+              {s.jobs.slice(0, 4).map((j, i) => (
+                <div key={j.job_id} className="card" style={{
+                  padding: 12, cursor: "pointer",
+                  transform: `rotate(${(i % 2) * 1.5 - 0.75}deg)`,
+                }}
+                  onClick={() => { s.setCurrentJobId(j.job_id); s.setStep("progress"); }}
+                >
+                  <CoverArt seed={j.job_id.charCodeAt(0) + i} size={80} title={j.result?.title || "..." } />
+                  <div style={{ marginTop: 8, fontFamily: "var(--f-display)", fontSize: 12, fontWeight: 800, textTransform: "uppercase" }}>
+                    {j.result?.title || "Untitled"}
+                  </div>
+                  <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, opacity: 0.5, marginTop: 2 }}>
+                    {j.status === "completed" ? "✓ Ready" : j.status === "failed" ? "✗ Failed" : "⏳ Processing"}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Features grid */}
+        <div style={{ marginTop: 48 }}>
+          <h3 className="display" style={{ fontSize: 24, marginBottom: 16 }}>WHAT YOU CAN DO</h3>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+            {[
+              { title: "AI Song Generation", desc: "Text-to-song in any genre or mood", icon: "🎵" },
+              { title: "Lyric Writing", desc: "AI-composed lyrics in any language", icon: "✍️" },
+              { title: "Voice Cloning", desc: "Generate songs in any voice", icon: "🎙️" },
+              { title: "Lyrical Videos", desc: "Animated music videos with synced lyrics", icon: "🎬" },
+            ].map((f, i) => (
+              <div key={i} style={{
+                display: "flex", gap: 14, padding: 16,
+                border: "var(--b-hairline)", borderRadius: "var(--r-md)",
+                background: i % 2 === 0 ? "var(--paper)" : "var(--cream)",
+              }}>
+                <div style={{ fontSize: 28 }}>{f.icon}</div>
+                <div>
+                  <div style={{ fontFamily: "var(--f-display)", fontSize: 15, fontWeight: 800, textTransform: "uppercase" }}>{f.title}</div>
+                  <div style={{ fontFamily: "var(--f-body)", fontSize: 13, opacity: 0.7, marginTop: 2 }}>{f.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -40,9 +158,7 @@ function CreateFlow({ s }: { s: ReturnType<typeof useSongCreator> }) {
       <TopBar
         subtitle="✦ Create · New Song"
         title="FACTORY FLOOR"
-        actions={<>
-          <button className="btn sm ghost">⎘ Save Draft</button>
-        </>}
+        actions={<><button className="btn sm ghost">⎘ Save Draft</button></>}
       />
       {/* Step rail */}
       <div style={{
@@ -227,11 +343,11 @@ function StepVoice({ s }: { s: ReturnType<typeof useSongCreator> }) {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14, marginBottom: 32 }}>
         {s.voices.map((v) => (
-          <button key={v.name} onClick={() => s.setSelectedVoice(v.name)} className="card" style={{
+          <button key={v.id} onClick={() => s.setSelectedVoice(v.id)} className="card" style={{
             padding: 16, textAlign: "left" as const, cursor: "pointer",
-            background: s.selectedVoice === v.name ? "var(--acid)" : "var(--paper)",
-            transform: s.selectedVoice === v.name ? "translate(-2px, -2px)" : "none",
-            boxShadow: s.selectedVoice === v.name ? "8px 8px 0 var(--ink)" : "6px 6px 0 var(--ink)",
+            background: s.selectedVoice === v.id ? "var(--acid)" : "var(--paper)",
+            transform: s.selectedVoice === v.id ? "translate(-2px, -2px)" : "none",
+            boxShadow: s.selectedVoice === v.id ? "8px 8px 0 var(--ink)" : "6px 6px 0 var(--ink)",
             transition: "all 0.15s",
           }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
@@ -359,17 +475,39 @@ function StepGenerate({ s }: { s: ReturnType<typeof useSongCreator> }) {
 function LibraryPage({ s }: { s: ReturnType<typeof useSongCreator> }) {
   useEffect(() => { s.loadJobs(); }, []);
 
+  const completedSongs = s.jobs.filter(j => j.status === "completed");
+  const failedCount = s.jobs.filter(j => j.status === "failed").length;
+
+  const handleCleanFailed = async () => {
+    if (failedCount === 0) return;
+    const count = await s.handleCleanFailed();
+    if (count > 0) {
+      alert(`Deleted ${count} failed job(s).`);
+    }
+  };
+
   return (
     <>
       <TopBar
         subtitle="♪ My Songs"
         title="THE VAULT."
-        actions={<>
-          <button className="btn sm hot" onClick={() => s.setActiveTab("create")}>+ New Song</button>
-        </>}
+        actions={
+          <div style={{ display: "flex", gap: 8 }}>
+            {failedCount > 0 && (
+              <button
+                className="btn sm"
+                onClick={handleCleanFailed}
+                style={{ border: "2px solid var(--hot)", color: "var(--hot)" }}
+              >
+                🗑 Clean Failed ({failedCount})
+              </button>
+            )}
+            <button className="btn sm hot" onClick={() => s.setActiveTab("create")}>+ New Song</button>
+          </div>
+        }
       />
       <div style={{ padding: 32 }}>
-        {s.jobs.length === 0 ? (
+        {completedSongs.length === 0 ? (
           <div style={{ textAlign: "center" as const, padding: 60 }}>
             <div style={{ fontSize: 64, marginBottom: 16 }}>♪</div>
             <h3 className="display" style={{ fontSize: 32, margin: "0 0 8px" }}>NO SONGS YET</h3>
@@ -378,12 +516,12 @@ function LibraryPage({ s }: { s: ReturnType<typeof useSongCreator> }) {
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
-            {s.jobs.map((j, i) => (
+            {completedSongs.map((j, i) => (
               <div key={j.job_id} className="card" style={{
                 padding: 16, cursor: "pointer",
                 transform: `rotate(${(i % 3 - 1) * 0.8}deg)`,
               }} onClick={() => {
-                if (j.status === "completed") { s.setCurrentJobId(j.job_id); s.setStep("progress"); }
+                s.setCurrentJobId(j.job_id); s.setStep("progress");
               }}>
                 <CoverArt seed={j.job_id.charCodeAt(0) + i} size={200} title={j.result?.title || "Generating..."} />
                 <div style={{ marginTop: 10 }}>
@@ -391,13 +529,12 @@ function LibraryPage({ s }: { s: ReturnType<typeof useSongCreator> }) {
                     {j.result?.title || "Untitled"}
                   </div>
                   <div style={{ display: "flex", gap: 6, marginTop: 6, flexWrap: "wrap" }}>
-                    <span className="tag" style={{ background: j.status === "completed" ? "var(--acid)" : j.status === "failed" ? "var(--hot)" : "var(--butter)" }}>
+                    <span className="tag" style={{ background: "var(--acid)" }}>
                       {j.status}
                     </span>
-                    {j.result?.genre && <span className="tag">{j.result.genre.replace(/_/g, " ")}</span>}
                     {j.result?.bpm && <span className="tag">{j.result.bpm} BPM</span>}
                   </div>
-                  {j.status === "completed" && j.result && (
+                  {j.result && (
                     <div style={{ marginTop: 8 }}>
                       <audio controls src={getDownloadUrl(j.job_id, `final.${j.result.format}`)} style={{ width: "100%", height: 32 }} />
                     </div>

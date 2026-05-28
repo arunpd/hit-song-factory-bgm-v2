@@ -1,21 +1,21 @@
+/**
+ * RemixPage — Upload an audio file and transform it.
+ * No genre presets — style is driven by the user's concept text.
+ */
 "use client";
 import React, { useState, useEffect } from "react";
 import { TopBar, Sticker, ProgressPage } from "@/components/shared";
-import { fetchGenres, remixSong } from "@/lib/api";
+import { remixSong } from "@/lib/api";
 
 export function RemixPage() {
   const [file, setFile] = useState<File | null>(null);
-  const [genre, setGenre] = useState("pop_english");
   const [concept, setConcept] = useState("");
   const [strength, setStrength] = useState(0.7);
   const [bpm, setBpm] = useState(120);
   const [duration, setDuration] = useState(180);
-  const [genres, setGenres] = useState<any[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [jobId, setJobId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => { fetchGenres().then(setGenres).catch(() => {}); }, []);
 
   const handleSubmit = async () => {
     if (!file) { setError("Please upload an audio file"); return; }
@@ -24,7 +24,6 @@ export function RemixPage() {
     try {
       const fd = new FormData();
       fd.append("audio", file);
-      fd.append("genre", genre);
       fd.append("concept", concept);
       fd.append("cover_strength", String(strength));
       fd.append("bpm", String(bpm));
@@ -50,7 +49,7 @@ export function RemixPage() {
           </div>
           <h2 className="display" style={{ fontSize: 48, margin: "0 0 16px" }}>DROP A <span style={{ color: "var(--hot)" }}>TRACK.</span></h2>
           <p style={{ maxWidth: 600, fontSize: 15, opacity: 0.75, margin: "0 0 24px" }}>
-            Upload any song and ACE-Step will transform it into a completely new style. Like a DJ remix but AI-powered.
+            Upload any song and describe how you want it transformed. The AI will infer the style from your description.
           </p>
 
           {/* Upload */}
@@ -77,16 +76,9 @@ export function RemixPage() {
 
           {error && <div style={{ padding: 12, background: "var(--hot)", color: "var(--paper)", border: "var(--b-thick)", borderRadius: "var(--r-md)", marginBottom: 16, fontFamily: "var(--f-mono)", fontSize: 13 }}>{error}</div>}
 
-          <h4 className="display" style={{ fontSize: 20, margin: "0 0 12px" }}>TARGET GENRE</h4>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
-            {genres.map((g: any) => (
-              <button key={g.name} onClick={() => setGenre(g.name)}
-                className={`chip ${genre === g.name ? "on" : ""}`}
-                style={{ fontSize: 14, padding: "8px 14px" }}>
-                {g.display_name}
-              </button>
-            ))}
-          </div>
+          <h4 className="display" style={{ fontSize: 20, margin: "0 0 12px" }}>STYLE DIRECTION</h4>
+          <input className="input" value={concept} onChange={(e) => setConcept(e.target.value)}
+            placeholder="e.g. Make it sound like a Bollywood dance track with heavy bass, or a lo-fi chill version..." />
 
           <h4 className="display" style={{ fontSize: 20, margin: "0 0 12px" }}>REMIX STRENGTH</h4>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
@@ -111,10 +103,6 @@ export function RemixPage() {
             <div className="display" style={{ fontSize: 28 }}>{Math.floor(duration / 60)}:{(duration % 60).toString().padStart(2, "0")}</div>
           </div>
 
-          <h4 className="display" style={{ fontSize: 20, margin: "0 0 12px" }}>STYLE DIRECTION (OPTIONAL)</h4>
-          <input className="input" value={concept} onChange={(e) => setConcept(e.target.value)}
-            placeholder="e.g. Make it dark and cinematic, or upbeat summer vibes..." />
-
           <div style={{ marginTop: 32 }}>
             <button className="btn hot lg" onClick={handleSubmit} disabled={submitting || !file}>
               {submitting ? "REMIXING..." : "REMIX THIS TRACK"}
@@ -132,10 +120,6 @@ export function RemixPage() {
             <div style={{ marginBottom: 14 }}>
               <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", opacity: 0.6, marginBottom: 6 }}>SOURCE</div>
               <div style={{ fontFamily: "var(--f-display)", fontSize: 16, fontWeight: 800 }}>{file ? file.name : "No file"}</div>
-            </div>
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", opacity: 0.6, marginBottom: 6 }}>TARGET</div>
-              <span className="tag hot">{genre.replace(/_/g, " ")}</span>
             </div>
             <div style={{ marginBottom: 14 }}>
               <div style={{ fontFamily: "var(--f-mono)", fontSize: 10, letterSpacing: "0.15em", opacity: 0.6, marginBottom: 6 }}>STRENGTH</div>

@@ -1,64 +1,49 @@
-import React from "react";
-import { Voice } from "@/lib/api";
+/**
+ * VoiceSelector — Simplified to Male / Female / Duet only.
+ * No genre-based voice profiles. Voice is controlled by the user's concept text.
+ */
+"use client";
+import { useState, useEffect } from "react";
+import { Voice, fetchVoices } from "@/lib/api";
 
-interface Props {
-  voices: Voice[];
+export function VoiceSelector({
+  selected,
+  onSelect,
+  loading,
+}: {
   selected: string;
-  onSelect: (name: string) => void;
+  onSelect: (id: string) => void;
   loading: boolean;
-}
+}) {
+  const [voices, setVoices] = useState<Voice[]>([]);
 
-const VOICE_ICONS: Record<string, string> = {
-  male: "👤",
-  female: "👩",
-  neutral: "🎤",
-};
-
-export function VoiceSelector({ voices, selected, onSelect, loading }: Props) {
-  if (loading) {
-    return (
-      <section className="max-w-5xl mx-auto px-6 py-12">
-        <h2 className="text-2xl font-bold mb-6 text-center">Pick a Voice</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="h-24 rounded-xl bg-zinc-800/50 animate-pulse" />
-          ))}
-        </div>
-      </section>
-    );
-  }
+  useEffect(() => {
+    fetchVoices().then(setVoices).catch(() => {});
+  }, []);
 
   return (
-    <section className="max-w-5xl mx-auto px-6 py-12">
-      <h2 className="text-2xl font-bold mb-2 text-center">Pick a Voice</h2>
-      <p className="text-zinc-400 text-center mb-8">Choose the vocal style for your song</p>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-        {voices.map((voice) => {
-          const isSelected = selected === voice.name;
-          return (
-            <button
-              key={voice.name}
-              onClick={() => onSelect(voice.name)}
-              className={`voice-card p-4 rounded-xl border text-left transition-all ${
-                isSelected
-                  ? "border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10"
-                  : "border-zinc-700/50 bg-zinc-800/30 hover:border-zinc-600/50"
-              }`}
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xl">{VOICE_ICONS[voice.gender] || "🎤"}</span>
-                <div>
-                  <h3 className="font-semibold text-sm">{voice.display_name}</h3>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-zinc-700/50 text-zinc-400 uppercase">
-                    {voice.gender}
-                  </span>
-                </div>
-              </div>
-              <p className="text-xs text-zinc-400 line-clamp-2">{voice.description}</p>
-            </button>
-          );
-        })}
+    <section className="bg-zinc-900 rounded-2xl border border-zinc-800 p-6">
+      <h2 className="text-xl font-bold mb-4">Voice Type</h2>
+      <p className="text-zinc-400 mb-6 text-sm">
+        Select the vocal style for your song. Everything else (mood, instruments, BPM) is inferred from your concept.
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {voices.map((voice) => (
+          <button
+            key={voice.id}
+            onClick={() => onSelect(voice.id)}
+            className={`p-4 rounded-xl border-2 text-left transition-all ${
+              selected === voice.id
+                ? "border-amber-500 bg-amber-500/10"
+                : "border-zinc-700 bg-zinc-800/50 hover:border-zinc-600"
+            }`}
+          >
+            <div className="text-lg font-semibold">{voice.display_name}</div>
+            <div className="text-sm text-zinc-400 mt-1">{voice.description}</div>
+          </button>
+        ))}
       </div>
+      {loading && <p className="text-zinc-500 text-sm mt-3">Loading voices...</p>}
     </section>
   );
 }

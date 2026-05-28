@@ -118,7 +118,7 @@ export function JobProgress({ jobId, onBack }: Props) {
             <h3 className="text-xl font-bold mb-1">{job.result.title}</h3>
             <div className="flex flex-wrap gap-2 mt-2">
               <span className="text-xs px-2 py-1 rounded-full bg-zinc-700/50 text-zinc-300">
-                {job.result.genre.replace(/_/g, " ")}
+                {job.result.concept || "Custom"}
               </span>
               <span className="text-xs px-2 py-1 rounded-full bg-zinc-700/50 text-zinc-300">
                 {job.result.voice.replace(/_/g, " ")}

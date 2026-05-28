@@ -1,11 +1,14 @@
 """
 Hit Song Factory — FastAPI Backend Server
 Main orchestrator connecting lyrics, ACE-Step, and post-production.
+Simplified: No genre presets — everything inferred from concept.
+Only Male/Female/Duet voice selection + configurable song length.
 """
 import uuid
 import json
 import logging
 import asyncio
+import traceback
 from datetime import datetime
 from pathlib import Path
 from contextlib import asynccontextmanager
@@ -13,13 +16,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, BackgroundTasks, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 from core.config import settings
-from core.genre_engine import get_genre, list_genres, build_caption
 from core.lyrics_generator import generate_lyrics, SongStructure
-from core.voice_manager import list_voices, get_voice, register_custom_voice, VoiceProfile
+from core.voice_manager import list_voices, get_voice_profile, get_voice_gender
+from core.genre_manager import list_genres
 from core.acestep_client import acestep
 from core.pipeline import (
     apply_mastering,
@@ -27,6 +30,8 @@ from core.pipeline import (
     separate_stems,
     convert_format,
 )
+from core.lyrical_video_generator import LyricalVideoGenerator
+from core.genre_engine import build_caption, infer_language
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -37,7 +42,6 @@ jobs_file = settings.output_dir / "jobs.json"
 
 
 def _save_jobs():
-    # Only save metadata, not transient state
     serializable = {}
     for k, v in jobs.items():
         entry = {kk: vv for kk, vv in v.items() if kk != "future"}
@@ -59,7 +63,6 @@ def _load_jobs():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     _load_jobs()
-    # Check ACE-Step connectivity
     healthy = await acestep.health_check()
     logger.info(f"ACE-Step API: {'connected' if healthy else 'NOT REACHABLE'} at {settings.acestep_api_url}")
     yield
@@ -80,22 +83,39 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Serve output files
 app.mount("/files", StaticFiles(directory=str(settings.output_dir)), name="files")
+
+
+# ── Global Exception Handler ──────────────────────────────────────
+# Catches ALL unhandled exceptions (NameError, AttributeError, etc.)
+# and returns a proper JSON response instead of a blank page.
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request, exc: Exception):
+    logger.error(
+        f"Unhandled {type(exc).__name__}: {exc}\n{traceback.format_exc()}"
+    )
+    # In debug mode, expose error details to the client.
+    # In production, hide internals to avoid leaking config/paths.
+    error_details = str(exc) if settings.debug else "Internal server error"
+    return JSONResponse(
+        status_code=500,
+        content={
+            "error": "Internal server error",
+            "type": type(exc).__name__,
+            "details": error_details,
+        },
+    )
 
 
 # ── Request/Response Models ──────────────────────────────────────
 
 class GenerateRequest(BaseModel):
-    concept: str  # "A romantic Bollywood song about monsoon love"
-    genre: str = "bollywood_romantic"
-    voice: str = "bollywood_male"
+    concept: str  # "A romantic song about meeting someone during monsoon rain in Mumbai"
+    voice: str = "male"  # male, female, duet
+    duration: int | None = None  # seconds (default: 240)
     mood: str | None = None
-    bpm: int | None = None
-    key: str | None = None
-    duration: int | None = None
-    language: str | None = None
-    custom_lyrics: str | None = None  # Override auto-generated lyrics
+    custom_lyrics: str | None = None
     custom_lyrics_instructions: str | None = None
     audio_format: str = "mp3"
     do_mastering: bool = True
@@ -107,26 +127,21 @@ class GenerateRequest(BaseModel):
 
 class LyricsPreviewRequest(BaseModel):
     concept: str
-    genre: str = "bollywood_romantic"
     mood: str | None = None
-    language: str | None = None
     custom_instructions: str | None = None
 
 
-class CustomVoiceRequest(BaseModel):
-    name: str
-    display_name: str
-    description: str
-    gender: str
-    language: str
-    style: str
-    lora_path: str | None = None
-    reference_audio: str | None = None
+class LyricalVideoRequest(BaseModel):
+    job_id: str
+    palette: str = "neon"
+    title: str = "Hit Song Factory"
+    artist: str = "Hit Song Factory"
+    custom_lyrics: str | None = None
 
 
 class JobStatus(BaseModel):
     job_id: str
-    status: str  # queued, generating_lyrics, generating_music, mastering, stems, youtube, completed, failed
+    status: str
     progress: str
     created_at: str
     completed_at: str | None = None
@@ -137,7 +152,9 @@ class JobStatus(BaseModel):
 # ── Background Job Processor ─────────────────────────────────────
 
 async def process_song_job(job_id: str, req: GenerateRequest):
-    """Full song generation pipeline — runs in background."""
+    """Full song generation pipeline — runs in background.
+    No genre presets — everything inferred from the concept.
+    """
     job = jobs[job_id]
 
     def update(status: str, progress: str):
@@ -147,13 +164,11 @@ async def process_song_job(job_id: str, req: GenerateRequest):
         _save_jobs()
 
     try:
-        genre_preset = get_genre(req.genre)
-        voice = get_voice(req.voice)
-        lang = req.language or voice.language
-        mood = req.mood or genre_preset.mood_keywords[0]
-        bpm = req.bpm or genre_preset.default_bpm
-        key = req.key or genre_preset.default_key
-        duration = req.duration or genre_preset.default_duration
+        voice_gender = get_voice_gender(req.voice)
+        duration = req.duration or 180  # default 3 minutes
+        default_bpm = 100  # inferred from concept in build_caption
+        default_key = "C"
+        default_time_signature = "4/4"
 
         job_dir = settings.output_dir / job_id
         job_dir.mkdir(parents=True, exist_ok=True)
@@ -168,16 +183,11 @@ async def process_song_job(job_id: str, req: GenerateRequest):
             try:
                 song_structure = await generate_lyrics(
                     concept=req.concept,
-                    genre_description=genre_preset.description,
-                    language=lang,
-                    mood=mood,
-                    bpm=bpm,
+                    mood=req.mood or "emotional",
                     custom_instructions=req.custom_lyrics_instructions or "",
                 )
                 lyrics_text = song_structure.to_lyrics_text()
 
-                # Save lyrics
-                (job_dir / "lyrics.txt").write_text(lyrics_text)
                 if song_structure:
                     (job_dir / "lyrics.json").write_text(
                         json.dumps(song_structure.to_dict(), indent=2, ensure_ascii=False)
@@ -188,42 +198,28 @@ async def process_song_job(job_id: str, req: GenerateRequest):
                 update("failed", f"Lyrics generation failed: {str(e)}")
                 return
 
+        (job_dir / "lyrics.txt").write_text(lyrics_text)
+
         # Step 2: Build caption for ACE-Step (includes voice)
         update("generating_music", "Building song prompt...")
         caption = build_caption(
-            genre=genre_preset,
-            mood=mood,
-            bpm=bpm,
-            key=key,
-            voice_gender=voice.gender,
-            voice_style=voice.style,
-            voice_description=voice.description,
+            concept=req.concept,
+            voice_gender=voice_gender,
+            duration=duration,
         )
 
-        # Step 3: Handle LoRA if voice has one
-        lora_name = None
-        if voice.lora_path:
-            update("generating_music", f"Loading voice model: {voice.display_name}")
-            try:
-                await acestep.load_lora(voice.name, voice.lora_path)
-                lora_name = voice.name
-            except Exception as e:
-                logger.warning(f"Failed to load LoRA: {e}, continuing without it")
-
-        # Step 4: Generate music via ACE-Step
-        update("generating_music", f"Generating {genre_preset.display_name} song ({duration}s)...")
+        # Step 3: Generate music via ACE-Step
+        update("generating_music", f"Generating song ({duration}s)...")
         try:
             result = await acestep.generate_and_wait(
                 caption=caption,
                 lyrics=lyrics_text,
-                bpm=bpm,
-                key_scale=key,
-                time_signature=genre_preset.default_time_signature,
+                bpm=default_bpm,
+                key_scale=default_key,
+                time_signature=default_time_signature,
                 duration=duration,
-                vocal_language=lang,
-                audio_format="wav",  # Always generate WAV first for post-production
-                lora_name=lora_name,
-                lora_scale=voice.lora_scale if voice.lora_path else 0.8,
+                vocal_language="hi",  # Will be inferred from lyrics
+                audio_format="wav",
             )
         except Exception as e:
             logger.error(f"ACE-Step generation failed: {e}")
@@ -231,7 +227,6 @@ async def process_song_job(job_id: str, req: GenerateRequest):
             return
 
         # Get the generated audio file from ACE-Step result
-        # The result field is a JSON string containing file path
         result_str = result.get("result", "[]")
         try:
             if isinstance(result_str, str):
@@ -241,7 +236,6 @@ async def process_song_job(job_id: str, req: GenerateRequest):
         except json.JSONDecodeError:
             result_data = []
 
-        # Find the file path
         audio_path = None
         if isinstance(result_data, list) and result_data:
             audio_path = result_data[0].get("file")
@@ -262,7 +256,7 @@ async def process_song_job(job_id: str, req: GenerateRequest):
             update("failed", f"Audio download failed: {str(e)}")
             return
 
-        # Step 5: Stem separation (optional)
+        # Step 4: Stem separation (optional)
         if req.do_stem_separation:
             update("stems", "Separating vocals and instruments...")
             try:
@@ -272,7 +266,7 @@ async def process_song_job(job_id: str, req: GenerateRequest):
             except Exception as e:
                 logger.warning(f"Stem separation failed: {e}")
 
-        # Step 6: Mastering
+        # Step 5: Mastering
         final_audio = raw_dest
         if req.do_mastering:
             update("mastering", "Applying professional mastering...")
@@ -283,13 +277,13 @@ async def process_song_job(job_id: str, req: GenerateRequest):
                 logger.warning(f"Mastering failed, using raw output: {e}")
                 final_audio = raw_dest
 
-        # Step 7: Convert to final format
+        # Step 6: Convert to final format
         if req.audio_format != "wav":
             update("converting", f"Converting to {req.audio_format}...")
             format_path = job_dir / f"final.{req.audio_format}"
             final_audio = await convert_format(final_audio, format_path, req.audio_format)
 
-        # Step 8: YouTube MP4 (optional)
+        # Step 7: YouTube MP4 (optional)
         youtube_path = None
         if req.render_youtube:
             update("youtube", "Rendering YouTube MP4...")
@@ -309,32 +303,34 @@ async def process_song_job(job_id: str, req: GenerateRequest):
             "title": song_structure.title if song_structure else "Custom Song",
             "audio_file": str(final_audio),
             "youtube_file": str(youtube_path) if youtube_path else None,
-            "lyrics_file": str(job_dir / "lyrics.txt") if not req.custom_lyrics else None,
-            "genre": req.genre,
+            "lyrics_file": str(job_dir / "lyrics.txt"),
             "voice": req.voice,
-            "bpm": bpm,
-            "key": key,
+            "bpm": default_bpm,
+            "key": default_key,
             "duration": duration,
-            "language": lang,
             "format": req.audio_format,
             "job_dir": str(job_dir),
         }
         _save_jobs()
 
+    except (NameError, AttributeError, KeyError, TypeError) as e:
+        # Developer bugs — log full traceback for debugging
+        logger.error(
+            f"Job {job_id} FAILED: {type(e).__name__}: {e}\n"
+            f"{traceback.format_exc()}"
+        )
+        update("failed", f"{type(e).__name__}: {e}")
+
     except Exception as e:
-        logger.exception(f"Job {job_id} failed")
-        update("failed", str(e))
+        # Catch-all for unexpected errors
+        logger.exception(f"Job {job_id} crashed unexpectedly")
+        update("failed", "Unexpected error — check server logs")
 
 
-# ── Remix & Voice Clone Job Processors ─────────────────────────
+# ── Lyrical Video Job Processor ────────────────────────────────
 
-async def process_remix_job(
-    job_id: str, upload_path: Path, concept: str, genre: str,
-    mood: str, bpm: int, key: str, duration: int,
-    vocal_language: str, audio_format: str, cover_strength: float,
-    do_mastering: bool,
-):
-    """Remix pipeline — upload source audio, ACE-Step transforms it."""
+async def process_lyrical_video_job(job_id: str, req: LyricalVideoRequest):
+    """Generate lyrical video from an existing song."""
     job = jobs[job_id]
 
     def update(status: str, progress: str):
@@ -344,218 +340,76 @@ async def process_remix_job(
         _save_jobs()
 
     try:
-        genre_preset = get_genre(genre)
-        mood = mood or genre_preset.mood_keywords[0]
-        bpm = bpm or genre_preset.default_bpm
-        key = key or genre_preset.default_key
-        duration = duration or genre_preset.default_duration
-
-        job_dir = settings.output_dir / job_id
-        job_dir.mkdir(parents=True, exist_ok=True)
-
-        # Build caption for the target style
-        caption = build_caption(genre=genre_preset, mood=mood, bpm=bpm, key=key)
-        if concept:
-            caption = f"{concept}. {caption}"
-
-        lyrics = "[Instrumental]"
-
-        update("generating_music", f"Remixing into {genre_preset.display_name} style ({cover_strength:.0%} strength)...")
-
-        result = await acestep.upload_and_wait(
-            audio_file=upload_path,
-            caption=caption,
-            lyrics=lyrics,
-            file_field="src_audio",
-            task_type="cover",
-            bpm=bpm,
-            key_scale=key,
-            time_signature=genre_preset.default_time_signature,
-            duration=duration,
-            vocal_language=vocal_language,
-            audio_format="wav",
-            cover_strength=cover_strength,
-        )
-
-        # Download the result
-        result_str = result.get("result", "[]")
-        try:
-            result_data = json.loads(result_str) if isinstance(result_str, str) else result_str
-        except json.JSONDecodeError:
-            result_data = []
-
-        audio_path = None
-        if isinstance(result_data, list) and result_data:
-            audio_path = result_data[0].get("file")
-        elif isinstance(result_data, dict):
-            audio_path = result_data.get("file")
-
-        if not audio_path:
-            update("failed", f"No audio in result: {str(result_str)[:200]}")
+        source_job_id = req.job_id
+        if source_job_id not in jobs:
+            update("failed", f"Source song job {source_job_id} not found")
             return
 
-        raw_dest = job_dir / "raw_output.wav"
-        await acestep.download_audio(audio_path, raw_dest)
+        source_job = jobs[source_job_id]
+        if not source_job.get("result"):
+            update("failed", "Source song has no result")
+            return
 
-        # Mastering
-        final_audio = raw_dest
-        if do_mastering:
-            update("mastering", "Applying professional mastering...")
-            try:
-                final_audio = await apply_mastering(raw_dest, job_dir / "mastered.wav")
-            except Exception:
-                final_audio = raw_dest
+        result = source_job["result"]
+        audio_file = result.get("audio_file", "")
+        audio_path = Path(audio_file)
 
-        # Convert format
-        if audio_format != "wav":
-            update("converting", f"Converting to {audio_format}...")
-            format_path = job_dir / f"final.{audio_format}"
-            final_audio = await convert_format(final_audio, format_path, audio_format)
+        if not audio_path.exists():
+            update("failed", f"Audio file not found: {audio_file}")
+            return
 
-        update("completed", "Remix complete!")
-        job["completed_at"] = datetime.now().isoformat()
-        job["result"] = {
-            "title": f"Remix: {concept or genre_preset.display_name}",
-            "audio_file": str(final_audio),
-            "youtube_file": None,
-            "lyrics_file": None,
-            "genre": genre,
-            "voice": "remix",
-            "bpm": bpm,
-            "key": key,
-            "duration": duration,
-            "language": vocal_language,
-            "format": audio_format,
-            "job_dir": str(job_dir),
-        }
-        _save_jobs()
-
-    except Exception as e:
-        logger.exception(f"Remix job {job_id} failed")
-        update("failed", str(e))
-
-
-async def process_clone_job(
-    job_id: str, upload_path: Path, concept: str, genre: str,
-    mood: str, bpm: int, key: str, duration: int,
-    vocal_language: str, audio_format: str, do_mastering: bool,
-):
-    """Voice Clone pipeline — upload voice reference, generate new song in that voice."""
-    job = jobs[job_id]
-
-    def update(status: str, progress: str):
-        job["status"] = status
-        job["progress"] = progress
-        logger.info(f"[{job_id}] {status}: {progress}")
-        _save_jobs()
-
-    try:
-        genre_preset = get_genre(genre)
-        mood = mood or genre_preset.mood_keywords[0]
-        bpm = bpm or genre_preset.default_bpm
-        key = key or genre_preset.default_key
-        duration = duration or genre_preset.default_duration
-
-        job_dir = settings.output_dir / job_id
-        job_dir.mkdir(parents=True, exist_ok=True)
-
-        # Generate lyrics for the concept
-        if concept:
-            update("generating_lyrics", "Writing lyrics with AI...")
-            try:
-                song = await generate_lyrics(
-                    concept=concept,
-                    genre_description=genre_preset.description,
-                    language=vocal_language,
-                    mood=mood,
-                    bpm=bpm,
-                )
-                lyrics_text = song.to_lyrics_text()
-                (job_dir / "lyrics.txt").write_text(lyrics_text)
-                title = song.title
-            except Exception:
-                lyrics_text = f"[Verse]\n{concept}\n\n[Chorus]\n{concept}"
-                title = concept[:50]
+        # Get lyrics
+        lyrics_file = result.get("lyrics_file") or ""
+        lyrics_path = Path(lyrics_file) if lyrics_file else None
+        if req.custom_lyrics:
+            lyrics_text = req.custom_lyrics
+        elif lyrics_path and lyrics_path.exists():
+            lyrics_text = lyrics_path.read_text()
         else:
-            lyrics_text = "[Instrumental]"
-            title = "Voice Clone"
+            source_req = source_job.get("request", {})
+            if source_req.get("custom_lyrics"):
+                lyrics_text = source_req["custom_lyrics"]
+            else:
+                update("failed", "No lyrics found for this song")
+                return
 
-        caption = build_caption(genre=genre_preset, mood=mood, bpm=bpm, key=key)
-        if concept:
-            caption = f"{concept}. {caption}"
+        title = req.title or result.get("title", "Hit Song")
+        artist = req.artist
 
-        update("generating_music", f"Generating song in cloned voice ({duration}s)...")
+        update("generating_video", f"Generating lyrical video ({title})...")
 
-        result = await acestep.upload_and_wait(
-            audio_file=upload_path,
-            caption=caption,
-            lyrics=lyrics_text,
-            file_field="reference_audio",
-            task_type="text2music",
-            bpm=bpm,
-            key_scale=key,
-            time_signature=genre_preset.default_time_signature,
-            duration=duration,
-            vocal_language=vocal_language,
-            audio_format="wav",
+        generator = LyricalVideoGenerator(settings.output_dir)
+        videos = await generator.generate(
+            song_id=job_id,
+            audio_path=audio_path,
+            lyrics_text=lyrics_text,
+            title=title,
+            artist=artist,
+            palette_name=req.palette,
         )
 
-        # Download the result
-        result_str = result.get("result", "[]")
-        try:
-            result_data = json.loads(result_str) if isinstance(result_str, str) else result_str
-        except json.JSONDecodeError:
-            result_data = []
-
-        audio_path = None
-        if isinstance(result_data, list) and result_data:
-            audio_path = result_data[0].get("file")
-        elif isinstance(result_data, dict):
-            audio_path = result_data.get("file")
-
-        if not audio_path:
-            update("failed", f"No audio in result: {str(result_str)[:200]}")
-            return
-
-        raw_dest = job_dir / "raw_output.wav"
-        await acestep.download_audio(audio_path, raw_dest)
-
-        # Mastering
-        final_audio = raw_dest
-        if do_mastering:
-            update("mastering", "Applying professional mastering...")
-            try:
-                final_audio = await apply_mastering(raw_dest, job_dir / "mastered.wav")
-            except Exception:
-                final_audio = raw_dest
-
-        # Convert format
-        if audio_format != "wav":
-            update("converting", f"Converting to {audio_format}...")
-            format_path = job_dir / f"final.{audio_format}"
-            final_audio = await convert_format(final_audio, format_path, audio_format)
-
-        update("completed", "Voice clone song complete!")
+        update("completed", "Lyrical video generation complete!")
         job["completed_at"] = datetime.now().isoformat()
         job["result"] = {
-            "title": title,
-            "audio_file": str(final_audio),
-            "youtube_file": None,
-            "lyrics_file": str(job_dir / "lyrics.txt") if concept else None,
-            "genre": genre,
-            "voice": "voice-clone",
-            "bpm": bpm,
-            "key": key,
-            "duration": duration,
-            "language": vocal_language,
-            "format": audio_format,
-            "job_dir": str(job_dir),
+            "title": f"Lyrical Video: {title}",
+            "videos": videos,
+            "source_job": source_job_id,
+            "palette": req.palette,
         }
         _save_jobs()
 
+    except (NameError, AttributeError, KeyError, TypeError) as e:
+        # Developer bugs — log full traceback for debugging
+        logger.error(
+            f"Job {job_id} FAILED: {type(e).__name__}: {e}\n"
+            f"{traceback.format_exc()}"
+        )
+        update("failed", f"{type(e).__name__}: {e}")
+
     except Exception as e:
-        logger.exception(f"Voice clone job {job_id} failed")
-        update("failed", str(e))
+        # Catch-all for unexpected errors
+        logger.exception(f"Video job {job_id} crashed unexpectedly")
+        update("failed", "Unexpected error — check server logs")
 
 
 # ── API Endpoints ────────────────────────────────────────────────
@@ -570,33 +424,27 @@ async def health():
     }
 
 
+@app.get("/api/voices")
+async def get_voices():
+    """List available voices — Male, Female, Duet."""
+    return {"voices": list_voices()}
+
+
 @app.get("/api/genres")
 async def get_genres():
+    """List all available genre presets."""
     return {"genres": list_genres()}
-
-
-@app.get("/api/voices")
-async def get_voices(style: str = None, gender: str = None, language: str = None):
-    return {"voices": list_voices(style=style, gender=gender, language=language)}
 
 
 @app.post("/api/lyrics/preview")
 async def preview_lyrics(req: LyricsPreviewRequest):
     """Generate lyrics without creating a song. Preview and edit before committing."""
     try:
-        genre_preset = get_genre(req.genre)
-        lang = req.language or genre_preset.vocal_language
-        mood = req.mood or genre_preset.mood_keywords[0]
-
         song = await generate_lyrics(
             concept=req.concept,
-            genre_description=genre_preset.description,
-            language=lang,
-            mood=mood,
-            bpm=genre_preset.default_bpm,
+            mood=req.mood or "emotional",
             custom_instructions=req.custom_instructions or "",
         )
-
         return {
             "success": True,
             "song": song.to_dict(),
@@ -657,75 +505,40 @@ async def delete_job(job_id: str):
     return {"deleted": True}
 
 
-@app.post("/api/remix")
-async def remix_song(
-    background_tasks: BackgroundTasks,
-    audio: UploadFile = File(...),
-    concept: str = Form(""),
-    genre: str = Form("pop_english"),
-    mood: str = Form(""),
-    bpm: int = Form(120),
-    key: str = Form("C major"),
-    duration: int = Form(180),
-    vocal_language: str = Form("en"),
-    audio_format: str = Form("mp3"),
-    cover_strength: float = Form(0.7),
-    do_mastering: bool = Form(True),
-):
-    """Remix a song — upload audio, ACE-Step transforms it into a new style."""
-    job_id = str(uuid.uuid4())[:8]
-    job_dir = settings.output_dir / job_id
-    job_dir.mkdir(parents=True, exist_ok=True)
+@app.delete("/api/jobs/bulk")
+async def delete_failed_jobs():
+    """Delete all failed jobs and their disk files."""
+    failed_ids = [jid for jid, j in jobs.items() if j.get("status") == "failed"]
+    deleted = 0
+    for job_id in failed_ids:
+        job_dir = settings.output_dir / job_id
+        if job_dir.exists():
+            import shutil
+            shutil.rmtree(job_dir)
+        del jobs[job_id]
+        deleted += 1
+    _save_jobs()
+    return {"deleted_count": deleted, "job_ids": failed_ids}
 
-    # Save uploaded audio
-    upload_path = job_dir / f"source{Path(audio.filename).suffix}"
-    content = await audio.read()
-    upload_path.write_bytes(content)
+
+@app.post("/api/generate-lyrical-video")
+async def generate_lyrical_video(req: LyricalVideoRequest, background_tasks: BackgroundTasks):
+    """Generate a lyrical video from an existing song."""
+    job_id = str(uuid.uuid4())[:8]
 
     jobs[job_id] = {
-        "job_id": job_id, "status": "queued", "progress": "Queued for remix...",
-        "created_at": datetime.now().isoformat(), "completed_at": None,
-        "error": None, "result": None,
-        "request": {"concept": concept, "genre": genre, "type": "remix"},
+        "job_id": job_id,
+        "status": "queued",
+        "progress": "Queued for lyrical video...",
+        "created_at": datetime.now().isoformat(),
+        "completed_at": None,
+        "error": None,
+        "result": None,
+        "request": req.model_dump(),
     }
     _save_jobs()
 
-    background_tasks.add_task(process_remix_job, job_id, upload_path, concept, genre, mood, bpm, key, duration, vocal_language, audio_format, cover_strength, do_mastering)
-    return {"job_id": job_id, "status": "queued"}
-
-
-@app.post("/api/voice-clone")
-async def voice_clone_song(
-    background_tasks: BackgroundTasks,
-    audio: UploadFile = File(...),
-    concept: str = Form(""),
-    genre: str = Form("pop_english"),
-    mood: str = Form(""),
-    bpm: int = Form(120),
-    key: str = Form("C major"),
-    duration: int = Form(180),
-    vocal_language: str = Form("en"),
-    audio_format: str = Form("mp3"),
-    do_mastering: bool = Form(True),
-):
-    """Voice Clone — upload a voice sample, generate a new song sung in that voice."""
-    job_id = str(uuid.uuid4())[:8]
-    job_dir = settings.output_dir / job_id
-    job_dir.mkdir(parents=True, exist_ok=True)
-
-    upload_path = job_dir / f"reference{Path(audio.filename).suffix}"
-    content = await audio.read()
-    upload_path.write_bytes(content)
-
-    jobs[job_id] = {
-        "job_id": job_id, "status": "queued", "progress": "Queued for voice clone...",
-        "created_at": datetime.now().isoformat(), "completed_at": None,
-        "error": None, "result": None,
-        "request": {"concept": concept, "genre": genre, "type": "voice-clone"},
-    }
-    _save_jobs()
-
-    background_tasks.add_task(process_clone_job, job_id, upload_path, concept, genre, mood, bpm, key, duration, vocal_language, audio_format, do_mastering)
+    background_tasks.add_task(process_lyrical_video_job, job_id, req)
     return {"job_id": job_id, "status": "queued"}
 
 
@@ -736,22 +549,6 @@ async def download_file(job_id: str, filename: str):
     if not file_path.exists():
         raise HTTPException(status_code=404, detail="File not found")
     return FileResponse(file_path, filename=filename)
-
-
-@app.post("/api/voices/register")
-async def register_voice(req: CustomVoiceRequest):
-    """Register a custom voice profile."""
-    voice = register_custom_voice(
-        name=req.name,
-        display_name=req.display_name,
-        description=req.description,
-        gender=req.gender,
-        language=req.language,
-        style=req.style,
-        lora_path=req.lora_path,
-        reference_audio=req.reference_audio,
-    )
-    return {"voice": voice.__dict__}
 
 
 @app.get("/api/models")
